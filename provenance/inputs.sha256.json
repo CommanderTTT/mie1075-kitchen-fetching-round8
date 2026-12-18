@@ -16,7 +16,7 @@
   "scripts/reproduce.py": "12e10f570b2162e6b98a4d3bd2db8686ed4dd0a39e56d8b244591458d0050eb1",
   "scripts/reproduce.sh": "ec27178c7555883724054ae773ddf5adf4e71baab19406776c4de5342b6054e3",
   "scripts/setup_python.sh": "0bfd53e71b11fd55c13f823b2cc33507dff44c8c3f9446088c6ede4e590f5666",
-  "scripts/setup_system.sh": "c835723f37fc447e52dd6f2827b3ab4970a6d3465bf9970f93a59e4282395fad",
+  "scripts/setup_system.sh": "2c5a0baf8c52af8e01fc61ba1e9cd972f2c19940f756659dd4dda12850842bb0",
   "workspace/config/continuous_delivery_targets.yaml": "69f66f2a062ccc6d7edc8bbb63623065da2d7ef4ae027e6e48d2f4da6b52b0de",
   "workspace/config/continuous_transport_profile.yaml": "cb90bd1209f974d9ad2fce6ce3468c0bf7aabaa35e838b14ea1c29710f22e685",
   "workspace/config/kitchen_objects_dataset_v1.json": "beb60b418fabea02d4b6ce9ea8b97a441f02630d87182c88ae4a336f44732bc3",

@@ -8,4 +8,4 @@ sudo apt-get install -y python3-colcon-common-extensions python3-rosdep python3-
   ros-jazzy-gz-transport-vendor ros-jazzy-gz-msgs-vendor ros-jazzy-gz-plugin-vendor \
   ros-jazzy-ros-gz ros-jazzy-gz-ros2-control ros-jazzy-navigation2 ros-jazzy-nav2-bringup \
   ros-jazzy-moveit ros-jazzy-pilz-industrial-motion-planner ros-jazzy-ros2-controllers
-rosdep install --from-paths workspace/src --ignore-src --rosdistro jazzy -y
+rosdep install --from-paths workspace/src --ignore-src --rosdistro jazzy --skip-keys "ament_python nlohmann_json" -y
