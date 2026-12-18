@@ -20,23 +20,25 @@ Keep this checkout and its build on a writable drive with at least 20 GiB free. 
 
 ## Build and run R7F01
 
-After receiving access, clone the private repository into a new directory. Before building, obtain the two exact authorized checkpoints from the project owner via an approved handoff. Their SHA-256 digests are in `provenance/inputs.sha256.json` under `models/round8_yolo11n_seg.pt` and `models/legacy_fixture_yolo.pt`. The second file is needed by the original fixture preparation chain. The Round 8 segmentation weights drive live perception. The two JSON rankers are included. There is no training or automatic replacement of the supplied models.
+After receiving access to the private repository, sign in with GitHub CLI and clone into a new directory. The [Round 8 YOLO weights release](https://github.com/CommanderTTT/mie1075-kitchen-fetching-round8/releases/tag/round8-yolo-weights-v1) contains both original checkpoint files. The download script checks repository visibility, downloads the named files, verifies the frozen SHA-256 of both, and imports them into `models/`. The segmentation checkpoint drives perception. The legacy checkpoint is used by the original fixture preparation chain. The JSON rankers are included in Git.
 
 ```bash
-# From the root of your new clone. Skip setup_system.sh if dependencies already exist.
+gh auth login
+gh repo clone CommanderTTT/mie1075-kitchen-fetching-round8
+cd mie1075-kitchen-fetching-round8
+python3 -I -B team_results/verify.py
+bash scripts/download_models.sh
+# Skip setup_system.sh if the listed system dependencies are already installed.
 bash scripts/setup_system.sh
 bash scripts/setup_python.sh
-python3 -I -B team_results/verify.py
-python3 -B scripts/import_models.py "$ROUND8_YOLO_PATH" "$LEGACY_FIXTURE_YOLO_PATH"
-python3 -B scripts/integrity.py
 bash scripts/build.sh
 bash scripts/reproduce.sh R7F01
 ```
 
-Set `ROUND8_YOLO_PATH` and `LEGACY_FIXTURE_YOLO_PATH` to the authorized exact checkpoint files on your machine. The reproducible source and the evaluator resolve within this new checkout. A successful command prints `Independent strict mission pass: True`. Keep the fresh `workspace/log/r8_repro_*/physical_acceptance_final_v1.json` and `runtime_integrity_after.json`. Console output and the immutable per-run launch configuration are written under `workspace/log/portable/`. Those folders retain failures too.
+A successful command prints `Independent strict mission pass: True`. Keep the fresh `workspace/log/r8_repro_*/physical_acceptance_final_v1.json` and `runtime_integrity_after.json`. Console output and the immutable per-run launch configuration are written under `workspace/log/portable/`. Those folders retain failures too.
 
 ## Provenance and licensing
 
 `provenance/original_release.json` records the exact Round 8 source revision, lock digest, model digests, and original evaluator digest. Portability changes remove historical worktree and credential dependencies, specify checkout-local setup, and create build and launch receipts from the actual new checkout. A rebuild has its own installation hashes and independent experimental result. The original evaluator file is byte-identical. The release excludes historical logs, environments, video and training datasets.
 
-The two PyTorch checkpoints contain historical machine-path metadata and are supplied separately only where the owner can authorize sharing under the [Ultralytics license terms](https://www.ultralytics.com/license). Keep the original model bytes and license notices. The UR description and MiR description packages retain their upstream license files. ROS, Gazebo, PyTorch, and Ultralytics are installed from upstream packages.
+The private Release preserves the two original PyTorch checkpoints, including their training metadata and license notices. Use the named checkpoints with the [Ultralytics license terms](https://www.ultralytics.com/license). The UR description and MiR description packages retain their upstream license files. ROS, Gazebo, PyTorch, and Ultralytics are installed from upstream packages.
