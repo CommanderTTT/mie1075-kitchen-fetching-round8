@@ -10,7 +10,7 @@
   "runtime/gazebo_config/server.config": "8f9d47c63a7c062636a51a31ca7a914212ecca1ac2de314a24bb385b722b4fe0",
   "runtime/private_mounts.bash": "bab46cfe57094a59942d53d0f642d8a22f8e2c5dabeb81cadc32a7d71a198534",
   "runtime/ros_env.bash": "79e2667b05979cb440dbf1d3c2cfeede5e9acee02aba480f916693b293002ff6",
-  "scripts/build.sh": "33eb1a1b2117f3e2b9cf1da9d7fa1a9bdd5677374a26fb6afb8e97384e1bbb88",
+  "scripts/build.sh": "6e3e1877f38d01b11380e9d99b3c498c3ac7fbefca901beb69f1519e83ac3fcf",
   "scripts/import_models.py": "66eccc59525fb894206f5bbac55062bf4bc6fa8b68bdf0bb23355a1c01aa4c27",
   "scripts/integrity.py": "8c45c70f964d8a2eba7a3dba18cda7060b15d35c067a85e62c80e7ec9410c3e7",
   "scripts/reproduce.py": "12e10f570b2162e6b98a4d3bd2db8686ed4dd0a39e56d8b244591458d0050eb1",

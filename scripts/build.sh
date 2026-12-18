@@ -6,6 +6,7 @@ source /opt/ros/jazzy/setup.bash
 cd -- "$TASK_ROOT/workspace"
 mkdir -p log/grasp_stage3
 export CMAKE_BUILD_PARALLEL_LEVEL="${MIE1075_BUILD_JOBS:-3}"
+export MAKEFLAGS="-j$CMAKE_BUILD_PARALLEL_LEVEL"
 colcon --log-base log/build_round8 build --base-paths src \
   --build-base build/round8 --install-base install/round8 --executor sequential \
   --packages-up-to perception_stage2 pick_place_orchestrator mobile_manipulator_gazebo \
