@@ -1,0 +1,150 @@
+{
+  "status": "proposed_not_executed",
+  "run_stage4_trial_compatible": false,
+  "no_automatic_execution": true,
+  "original_profile_only": true,
+  "preserved_success_refs": [
+    "stage3-physical-success-20261024",
+    "stage3-physical-tested-20261024"
+  ],
+  "frozen_legacy_groups": {
+    "train": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "validation": [
+      7
+    ],
+    "test": [
+      8,
+      9
+    ],
+    "prepared_unexecuted_test": [
+      12,
+      13
+    ]
+  },
+  "frozen_stage4_diagnostic_frames_sha256": "04e738a2193f7f9154b1ec047259bfdabcecf2fe9a6282b16c325214c3c5f8e4",
+  "legacy_policy": "No legacy held-out/task frames used for training or threshold/model selection. They are now inspected diagnostic evidence; assess future models on new blind groups, not claim unbiased performance from reuse.",
+  "collection": [
+    {
+      "split": "train",
+      "scene_groups": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111
+      ],
+      "status": "planned_not_captured",
+      "frame_target_per_group": 8,
+      "selection": "different safe observation poses and object arrangements, not consecutive stationary frames",
+      "group_independence": "different capture sessions, arrangement IDs, camera-pose families and object/distractor combinations across splits"
+    },
+    {
+      "split": "validation",
+      "scene_groups": [
+        200,
+        201,
+        202,
+        203
+      ],
+      "status": "planned_not_captured",
+      "frame_target_per_group": 8,
+      "selection": "different safe observation poses and object arrangements, not consecutive stationary frames",
+      "group_independence": "different capture sessions, arrangement IDs, camera-pose families and object/distractor combinations across splits"
+    },
+    {
+      "split": "blind_test",
+      "scene_groups": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305
+      ],
+      "status": "planned_not_captured",
+      "frame_target_per_group": 8,
+      "selection": "different safe observation poses and object arrangements, not consecutive stationary frames",
+      "group_independence": "different capture sessions, arrangement IDs, camera-pose families and object/distractor combinations across splits"
+    }
+  ],
+  "required_visibility_strata": [
+    "body+cap visible",
+    "gripper occludes lower body",
+    "image-border clipped endpoint",
+    "small/distant target",
+    "large/close target",
+    "shadowed target",
+    "target absent with same-colour wrong-size distractor"
+  ],
+  "label_policy": "Project existing CAD for initial boxes, manually verify visible extent/occlusion flag; consistent visible/amodal policy must be frozen before labeling. Ground truth for labels/evaluation only. Keep RGB/depth/CameraInfo/TF association and source stamps. Never change old labels.",
+  "unchanged_inference_threshold": 0.25,
+  "unchanged_runtime_confidence_gate": 0.65,
+  "evaluation_gates": [
+    "Split collision/hash checks and label quality audited before training",
+    "Camera/IK/collision checks before any new observation motion",
+    "Freeze model and thresholds using only independent validation groups",
+    "Paired baseline/YOLO held-out evaluation with detection IoU, coverage, localization rejections and conditional error",
+    "Three consistent current observations, original confidence/freshness/TF checks before physical grasp; geometric validity alone is insufficient"
+  ],
+  "focused_physical_candidates": [
+    {
+      "id": "F1_pose_measurement",
+      "status": "not_executed_conditional",
+      "max_trials": 1,
+      "purpose": "Existing supported high-placement fixture, existing sensor and safe observation poses; validate runtime-observable held-axis/center uncertainty against evaluation-only truth; no release if unobservable",
+      "prerequisite": "Complete offline observability/collision checks. Do not replace default implementation with ground-truth pose or experimental model."
+    },
+    {
+      "id": "F2_pickup_carry_comparison",
+      "status": "not_executed_conditional",
+      "max_trials": 1,
+      "purpose": "Only if F1 identifies a justified validated correction: matched original pickup/carry segment, record contact patches/source-time TF/relative motion; omit full delivery mission",
+      "prerequisite": "Explicitly reviewed focused correction and safe path. Stop for same fault; no physics or geometry changes."
+    }
+  ],
+  "next_formal_matrix": [
+    {
+      "id": "baseline_rA_oB_rep2_pending",
+      "method": "baseline",
+      "robot_condition": "A",
+      "object_condition": "B",
+      "rationale": "Independent repeat of successful cell to measure variability, not replace rep1",
+      "gate": "New authorized bounded evaluation task; same source/profile or separately validated correction"
+    },
+    {
+      "id": "baseline_rB_oB_rep2_pending",
+      "method": "baseline",
+      "robot_condition": "B",
+      "object_condition": "B",
+      "rationale": "Only after visibility prerequisite measured; original failed rep1 retained",
+      "gate": "No repeated full mission while acquisition failure unchanged"
+    },
+    {
+      "id": "yolo11_rA_oB_rep1_pending",
+      "method": "yolo11",
+      "robot_condition": "A",
+      "object_condition": "B",
+      "gate": "New frozen model must pass blind task-view localization and unchanged runtime acceptance gates first"
+    },
+    {
+      "id": "hybrid_east_aisle_physical_pending",
+      "planner": "Hybrid",
+      "route": "east_aisle",
+      "gate": "Controller/path compatibility and footprint verified; base-only execution, no payload, no full mission",
+      "comparison": "Matched Navfn start/goal/map/profile; record time, final error and recovery separately from static planning"
+    }
+  ],
+  "mission_policy": "Preparation only; no new full mission executed by this plan. Counts/success statistics remain four trials, one strict success."
+}

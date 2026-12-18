@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="mobile_manipulator">
+    <!-- Groups -->
+    <group name="robot_arm">
+        <chain base_link="ur5e_base_link" tip_link="ur5e_tool0" />
+    </group>
+    <group name="hand">
+        <link name="ur5e_tool0" />
+        <joint name="finger_left_joint" />
+        <joint name="finger_right_joint" />
+    </group>
+
+    <!-- Group States (Named Poses) -->
+    <group_state name="home" group="robot_arm">
+        <joint name="ur5e_shoulder_pan_joint" value="0.0" />
+        <joint name="ur5e_shoulder_lift_joint" value="-1.5708" />
+        <joint name="ur5e_elbow_joint" value="1.5708" />
+        <joint name="ur5e_wrist_1_joint" value="-1.5708" />
+        <joint name="ur5e_wrist_2_joint" value="-1.5708" />
+        <joint name="ur5e_wrist_3_joint" value="0.0" />
+    </group_state>
+    <group_state name="stowed" group="robot_arm">
+        <joint name="ur5e_shoulder_pan_joint" value="0.0" />
+        <joint name="ur5e_shoulder_lift_joint" value="-1.5708" />
+        <joint name="ur5e_elbow_joint" value="1.5708" />
+        <joint name="ur5e_wrist_1_joint" value="0.0" />
+        <joint name="ur5e_wrist_2_joint" value="0.0" />
+        <joint name="ur5e_wrist_3_joint" value="0.0" />
+    </group_state>
+    <group_state name="open" group="hand">
+        <joint name="finger_left_joint" value="0.04" />
+        <joint name="finger_right_joint" value="0.04" />
+    </group_state>
+    <group_state name="closed" group="hand">
+        <joint name="finger_left_joint" value="0.0" />
+        <joint name="finger_right_joint" value="0.0" />
+    </group_state>
+    <group_state name="pre_grasp" group="hand">
+        <joint name="finger_left_joint" value="0.035" />
+        <joint name="finger_right_joint" value="0.035" />
+    </group_state>
+    <!-- Raised forward pose selects the collision-free placement IK branch.
+         Tool position: (0.50, 0, 1.05) in base_footprint. -->
+    <group_state name="place_ready" group="robot_arm">
+        <joint name="ur5e_shoulder_pan_joint" value="-0.376283635" />
+        <joint name="ur5e_shoulder_lift_joint" value="-1.699537684" />
+        <joint name="ur5e_elbow_joint" value="1.663024769" />
+        <joint name="ur5e_wrist_1_joint" value="-3.105079749" />
+        <joint name="ur5e_wrist_2_joint" value="-1.194512691" />
+        <joint name="ur5e_wrist_3_joint" value="1.570796376" />
+    </group_state>
+
+    <!-- Forward pre-grasp at (0.62, 0, 0.80) in base_footprint.
+         Seed the positive-elbow branch that remains reachable during the lift. -->
+    <group_state name="grasp_ready" group="robot_arm">
+        <joint name="ur5e_shoulder_pan_joint" value="-0.279752698" />
+        <joint name="ur5e_shoulder_lift_joint" value="-1.242651904" />
+        <joint name="ur5e_elbow_joint" value="1.827511766" />
+        <joint name="ur5e_wrist_1_joint" value="-3.726452526" />
+        <joint name="ur5e_wrist_2_joint" value="-1.291043628" />
+        <joint name="ur5e_wrist_3_joint" value="1.570796375" />
+    </group_state>
+
+    <!-- Compact observation pose: tool at (0.30, 0, 1.05) in base_footprint,
+         camera looking forward above the table while the base visually docks. -->
+    <group_state name="dock_ready" group="robot_arm">
+        <joint name="ur5e_shoulder_pan_joint" value="-2.181878685" />
+        <joint name="ur5e_shoulder_lift_joint" value="-2.715288368" />
+        <joint name="ur5e_elbow_joint" value="1.990366413" />
+        <joint name="ur5e_wrist_1_joint" value="-2.416670698" />
+        <joint name="ur5e_wrist_2_joint" value="0.611082358" />
+        <joint name="ur5e_wrist_3_joint" value="1.570796327" />
+    </group_state>
+
+    <!-- End Effector -->
+    <end_effector name="hand" parent_link="ur5e_tool0" group="hand" parent_group="robot_arm" />
+
+    <!-- Disable Collisions -->
+    <!-- Arm links -->
+    <disable_collisions link1="ur5e_base_link_inertia" link2="ur5e_shoulder_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_base_link_inertia" link2="ur5e_upper_arm_link" reason="Never" />
+    <disable_collisions link1="ur5e_base_link" link2="ur5e_shoulder_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_shoulder_link" link2="ur5e_upper_arm_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_upper_arm_link" link2="ur5e_forearm_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_forearm_link" link2="ur5e_wrist_1_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_upper_arm_link" link2="ur5e_wrist_1_link" reason="Never" />
+    <disable_collisions link1="ur5e_upper_arm_link" link2="ur5e_wrist_2_link" reason="Never" />
+    <disable_collisions link1="ur5e_upper_arm_link" link2="ur5e_wrist_3_link" reason="Never" />
+    <disable_collisions link1="ur5e_upper_arm_link" link2="ur5e_flange" reason="Never" />
+    <disable_collisions link1="ur5e_upper_arm_link" link2="ur5e_tool0" reason="Never" />
+    <disable_collisions link1="ur5e_upper_arm_link" link2="finger_left" reason="Never" />
+    <disable_collisions link1="ur5e_upper_arm_link" link2="finger_right" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_1_link" link2="ur5e_wrist_2_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_wrist_2_link" link2="ur5e_wrist_3_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_wrist_3_link" link2="ur5e_flange" reason="Adjacent" />
+    <disable_collisions link1="ur5e_flange" link2="ur5e_tool0" reason="Adjacent" />
+    <disable_collisions link1="ur5e_wrist_3_link" link2="ur5e_tool0" reason="Adjacent" />
+
+    <!-- Arm to base mount and mobile base links -->
+    <disable_collisions link1="ur5e_base_link" link2="ur5e_mount_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_base_link_inertia" link2="ur5e_mount_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_base_link" link2="surface" reason="Adjacent" />
+    <disable_collisions link1="ur5e_base_link_inertia" link2="surface" reason="Adjacent" />
+    <disable_collisions link1="ur5e_mount_link" link2="surface" reason="Adjacent" />
+    <disable_collisions link1="safety_collision_volume" link2="surface" reason="Adjacent" />
+    <disable_collisions link1="safety_collision_volume" link2="ur5e_mount_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="ur5e_base_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="ur5e_base_link_inertia" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="ur5e_shoulder_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="bl_caster_wheel_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="bl_caster_rotation_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="br_caster_wheel_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="br_caster_rotation_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="fl_caster_wheel_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="fl_caster_rotation_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="fr_caster_wheel_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="fr_caster_rotation_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="left_wheel_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="right_wheel_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="front_laser_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="back_laser_link" reason="Never" />
+    <disable_collisions link1="safety_collision_volume" link2="imu_link" reason="Never" />
+    <disable_collisions link1="base_link" link2="surface" reason="Adjacent" />
+    <disable_collisions link1="base_link" link2="safety_collision_volume" reason="Never" />
+    <disable_collisions link1="base_link" link2="ur5e_mount_link" reason="Never" />
+    <disable_collisions link1="base_link" link2="ur5e_base_link" reason="Never" />
+    <disable_collisions link1="base_link" link2="ur5e_base_link_inertia" reason="Never" />
+    <disable_collisions link1="ur5e_forearm_link" link2="ur5e_shoulder_link" reason="Never" />
+    <disable_collisions link1="ur5e_forearm_link" link2="ur5e_base_link" reason="Never" />
+    <disable_collisions link1="ur5e_forearm_link" link2="ur5e_base_link_inertia" reason="Never" />
+
+    <!-- Gripper Collision Exclusions -->
+    <disable_collisions link1="ur5e_tool0" link2="finger_left" reason="Adjacent" />
+    <disable_collisions link1="ur5e_tool0" link2="finger_right" reason="Adjacent" />
+    <disable_collisions link1="ur5e_flange" link2="finger_left" reason="Never" />
+    <disable_collisions link1="ur5e_flange" link2="finger_right" reason="Never" />
+    <disable_collisions link1="finger_left" link2="finger_right" reason="Default" />
+    <disable_collisions link1="ur5e_wrist_3_link" link2="finger_left" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_3_link" link2="finger_right" reason="Never" />
+    <disable_collisions link1="ur5e_forearm_link" link2="finger_left" reason="Never" />
+    <disable_collisions link1="ur5e_forearm_link" link2="finger_right" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_1_link" link2="finger_left" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_1_link" link2="finger_right" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_2_link" link2="finger_left" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_2_link" link2="finger_right" reason="Never" />
+
+    <!-- Wrist Camera Collision Exclusions (camera parent is ur5e_tool0) -->
+    <disable_collisions link1="ur5e_tool0"        link2="wrist_camera_link" reason="Adjacent" />
+    <disable_collisions link1="ur5e_flange"       link2="wrist_camera_link" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_3_link" link2="wrist_camera_link" reason="Never" />
+    <disable_collisions link1="finger_left"       link2="wrist_camera_link" reason="Never" />
+    <disable_collisions link1="finger_right"      link2="wrist_camera_link" reason="Never" />
+    <disable_collisions link1="ur5e_forearm_link" link2="wrist_camera_link" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_1_link" link2="wrist_camera_link" reason="Never" />
+    <disable_collisions link1="ur5e_wrist_2_link" link2="wrist_camera_link" reason="Never" />
+    <!-- Stage3 only: compact nonsingular Cartesian holding pose; original stow unchanged. -->
+    <group_state name="stage3_transport" group="robot_arm">
+        <joint name="ur5e_shoulder_pan_joint" value="-0.532068168445" />
+        <joint name="ur5e_shoulder_lift_joint" value="-1.965316751512" />
+        <joint name="ur5e_elbow_joint" value="1.85430977776" />
+        <joint name="ur5e_wrist_1_joint" value="-3.030585678618" />
+        <joint name="ur5e_wrist_2_joint" value="-1.038728158347" />
+        <joint name="ur5e_wrist_3_joint" value="1.570796324389" />
+    </group_state>
+</robot>

@@ -1,0 +1,185 @@
+version: stove_targets_v3_fixed_RC1
+frame: map
+stove_frame:
+  origin_map:
+  - 7.525
+  - 1.4
+  - 0.9
+  right_axis_map:
+  - 0.0
+  - -1.0
+  - 0.0
+  up_axis_map:
+  - 0.0
+  - 0.0
+  - 1.0
+  front_outward_axis_map:
+  - -1.0
+  - 0.0
+  - 0.0
+  T_map_stove_rows:
+  - - 0.0
+    - 1.0
+    - 0.0
+    - 7.525
+  - - -1.0
+    - 0.0
+    - 0.0
+    - 1.4
+  - - 0.0
+    - 0.0
+    - 1.0
+    - 0.9
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  definition: x=viewer right, y=into stove, z=up; viewer stands west facing east,
+    left=+mapY
+initial_robot_pose_map:
+- -4.0
+- 0.0
+- 0.0
+mission_order:
+- stove_left_salt
+- stove_right_mustard
+- existing_red_container
+final_all_objects_stability_sim_s: 20.0
+targets:
+  stove_left_salt:
+    object_class: salt_jar
+    reference_frame: map
+    bottom_center_m:
+    - 7.25
+    - 2.3
+    - 0.9
+    object_origin_pose_xyz_rpy:
+    - 7.25
+    - 2.3
+    - 0.96
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation_policy: cap-up yaw-symmetric cylinder, yaw0 matches measured nominal
+      carrying model at normal yaw0 dock, avoids unnecessary loaded wrist rotation
+    support_id: kitchen_east_counter__top
+    support_height_m: 0.9
+    minimum_nominal_footprint_edge_margin_m: 0.074
+    minimum_hob_margin_m: 0.349
+    edge_margin_after_20mm_position_uncertainty_m: 0.054
+    docking_candidates_xyz_yaw:
+    - - 6.55
+      - 2.3
+      - 0.0
+    - - 6.5
+      - 2.3
+      - 0.0
+    - - 6.45
+      - 2.3
+      - 0.0
+    preplacement_bottom_clearance_m: 0.1
+    release_clearance_m: 0.005
+    release_policy: small-clearance physical settling; NOT contact-before-opening
+    acceptance:
+      xy_error_m: 0.02
+      upright_deg: 5.0
+      drift_m: 0.005
+      post_retreat_sim_s: 10.0
+      whole_footprint_supported: true
+    selected_docking_index: 0
+    development_change_reason: Previous deeper patch required narrow parallel docking.
+      Move fixed candidate50mm aisleward before final acceptance; retains >=50mm edge
+      margin AFTER20mm allowed position error. No geometry/threshold changes.
+    transfer_planner: WRIST_FLIP_SYNC
+    withdrawal_m: 0.3
+    post_release_base_backup_m: 0.15
+    wrist_flip_sign: 1
+    selection_evidence: Full connected native-PVA checks plus P17 continuous physical
+      placement. Numeric targets unchanged; final full static-contact cohort separately
+      recorded.
+  stove_right_mustard:
+    object_class: mustard_bottle
+    reference_frame: map
+    bottom_center_m:
+    - 7.25
+    - 0.5
+    - 0.9
+    object_origin_pose_xyz_rpy:
+    - 7.25
+    - 0.5
+    - 0.99
+    - 0.0
+    - 0.0
+    - 0.0
+    orientation_policy: cap-up yaw-symmetric cylinder, yaw0 matches measured nominal
+      carrying model at normal yaw0 dock, avoids unnecessary loaded wrist rotation
+    support_id: kitchen_east_counter__top
+    support_height_m: 0.9
+    minimum_nominal_footprint_edge_margin_m: 0.071
+    minimum_hob_margin_m: 0.346
+    edge_margin_after_20mm_position_uncertainty_m: 0.051
+    docking_candidates_xyz_yaw:
+    - - 6.55
+      - 0.5
+      - 0.0
+    - - 6.5
+      - 0.5
+      - 0.0
+    - - 6.45
+      - 0.5
+      - 0.0
+    preplacement_bottom_clearance_m: 0.1
+    release_clearance_m: 0.005
+    release_policy: small-clearance physical settling; NOT contact-before-opening
+    acceptance:
+      xy_error_m: 0.02
+      upright_deg: 5.0
+      drift_m: 0.005
+      post_retreat_sim_s: 10.0
+      whole_footprint_supported: true
+    selected_docking_index: 0
+    development_change_reason: Previous deeper patch required narrow parallel docking.
+      Move fixed candidate50mm aisleward before final acceptance; retains >=50mm edge
+      margin AFTER20mm allowed position error. No geometry/threshold changes.
+    transfer_planner: WRIST_FLIP_SYNC
+    withdrawal_m: 0.3
+    post_release_base_backup_m: 0.15
+    wrist_flip_sign: 1
+    selection_evidence: Full connected native-PVA checks plus P17 continuous physical
+      placement. Numeric targets unchanged; final full static-contact cohort separately
+      recorded.
+  existing_red_container:
+    object_class: tea_box
+    reference_frame: map
+    bottom_center_m:
+    - 4.5
+    - -3.83
+    - 0.38
+    object_origin_pose_xyz_rpy:
+    - 4.5
+    - -3.83
+    - 0.455
+    - 0.0
+    - 0.0
+    - 2.9670597283903604
+    support_id: place_table__base_col
+    support_height_m: 0.38
+    docking_candidates_xyz_yaw:
+    - - 4.5
+      - -3.2
+      - -1.5707963267948966
+    preplacement_bottom_clearance_m: 0.02
+    release_clearance_m: 0.005
+    release_policy: preserve verified RC4 small-gap settling
+    acceptance:
+      xy_error_m: 0.02
+      upright_deg: 5.0
+      drift_m: 0.005
+      post_retreat_sim_s: 10.0
+      container_checks: unchanged strict RC4
+    transfer_planner: PTP
+source_geometry_sha256: e1af709e247f9db61673d3151c213765e8a5ee10020a4dba8b44fb1b288ea4b4
+pickup_dock_pose_map:
+- 4.5
+- 3.18
+- 1.5707963267948966

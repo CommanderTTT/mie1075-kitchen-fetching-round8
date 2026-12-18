@@ -1,0 +1,19 @@
+{
+  "mode": "optional Stage4 fast",
+  "requested_rtf": 1.0,
+  "physics_max_step_size_s": 0.001,
+  "physics_contact_dynamics_constraints": "unchanged",
+  "observation_sensor_rendering": "omitted in generated fixture only",
+  "joint_state_publisher_telemetry_hz": 100,
+  "actual_controller_update_hz": 100,
+  "pointcloud_bridges": "lazy, both front and wrist interfaces preserved",
+  "image_qos": "original default, unchanged",
+  "wrist_rgbd_and_lidar": "640x480 rgb/depth and720range lidar,30Hz unchanged",
+  "dds_transport": "UDPv4 (original)",
+  "rendering": "verified NVIDIA/D3D12, server-only -s; no EGL/backend switch",
+  "server_reuse": false,
+  "qualification": "FAILED physical prerequisite: Stage3 laser docking: arm state not fresh during PRECISION_PICKUP",
+  "formal_evaluation_allowed": false,
+  "no_motion_benchmark_allowed": true,
+  "root_cause_status": "Fresh arm states were present on the recorded bus; docking-node cache/callback freshness failure confirmed, unique causal attribution to telemetry cap not established."
+}

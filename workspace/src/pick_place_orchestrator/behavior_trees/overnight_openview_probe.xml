@@ -1,0 +1,1 @@
+<root BTCPP_format="4"><BehaviorTree ID="OvernightOpenViewProbe"><Sequence><SupportContact enable="true" wheel_floor_only="true"/><GripperControl command="open" phase="PICK_PHASE" step="OPEN_OBSERVATION" step_index="4"/><PerceptionAcquire target_class="yellow_cylinder" output_frame="base_footprint" target_pose="{observed_target}"/></Sequence></BehaviorTree></root>

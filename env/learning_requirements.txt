@@ -1,0 +1,4 @@
+ultralytics==8.4.184
+numpy==2.5.4
+scipy==1.18.1
+opencv-python==4.11.0.86

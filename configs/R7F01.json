@@ -1,0 +1,48 @@
+{
+  "scenario_id": "R7F01",
+  "family": "combined",
+  "trial_seed": 1814692552,
+  "robot_start_map": [
+    -3.802487329845042,
+    -0.2474276059460996,
+    1.294384329424406
+  ],
+  "amcl_prior_map": [
+    -3.802487329845042,
+    -0.2474276059460996,
+    1.294384329424406
+  ],
+  "amcl_prior_policy": "exact initial mean",
+  "object_spawn_world": {
+    "tea_box": [
+      4.346740828370915,
+      4.059262623625662,
+      0.6769999999999999,
+      0.0,
+      0.0,
+      0.5410520681182421
+    ],
+    "mustard_bottle": [
+      4.500399831554858,
+      4.063209533710345,
+      0.692,
+      0.0,
+      0.0,
+      -2.5619560083519164
+    ],
+    "salt_jar": [
+      4.664013839412249,
+      3.9728965432869154,
+      0.6619999999999999,
+      0.0,
+      0.0,
+      1.9093076250959609
+    ]
+  },
+  "support_surface": "pick_table",
+  "destination_config": "config/continuous_delivery_targets.yaml",
+  "variant_order": [
+    "R7_SINGLE"
+  ],
+  "split": "reserved_unopened"
+}

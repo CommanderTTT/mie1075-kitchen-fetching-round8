@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="Stage3Release">
+    <Sequence>
+      <SupportContact enable="true" wheel_floor_only="true" />
+      <TargetAcquisition pose="{place_pose}" phase="PLACE_PHASE" step="FOCUSED_SUPPORTED_START" step_index="10" />
+      <ToolOffset pose="{observation_pose}" />
+      <MoveArm target_pose="{observation_pose}" planner_id="LIN" phase="PLACE_PHASE" step="OBSERVE_TARGET" step_index="10" />
+      <PerceptionAcquire target_class="yellow_cylinder" output_frame="map" target_pose="{observed_target}" />
+      <MoveArm target_pose="{observed_target}" x_offset="0.055" z_offset="0.12" planner_id="LIN" velocity_scaling=".1" acceleration_scaling=".1" phase="PICK_PHASE" step="GRASP" step_index="4" />
+      <GripperControl command="close" phase="PLACE_PHASE" step="CLOSE" step_index="10" closing_position="0.0235" />
+      <RequireFingerContacts />
+      <GripAlignment />
+      <AttachPayload settle_grip="true" grasp_height_offset="0.12" grasp_depth="0.055" use_grip_center="true" object_id="target_payload" attached_link="ur5e_tool0" phase="PLACE_PHASE" step="ATTACH" step_index="10" strict_touch_links="true" />
+      <ToolOffset backoff="0" up=".10" pose="{lifted_pose}" />
+      <MoveArm target_pose="{lifted_pose}" planner_id="LIN" velocity_scaling=".1" acceleration_scaling=".1" phase="PLACE_PHASE" step="LIFT" step_index="10" />
+      <RequireFingerContacts />
+      <PlanPlace grasp_height_offset="0.12" preserve_grip_center="true" transfer_planner="PTP" clearance_retreat="true" target_pose="{place_pose}" approach_joints="{place_approach_joints}" approach_offset="{place_approach_offset}" release_pose="{checked_place_pose}" clearance_pose="{checked_clearance_pose}" withdraw_pose="{checked_withdraw_pose}" transfer_padding="0.020" />
+      <MoveArm planner_id="PTP" velocity_scaling="0.05" acceleration_scaling="0.05" joint_positions="{place_approach_joints}" phase="PLACE_PHASE" step="RETREAT" step_index="10" />
+      <Delay delay_msec="10000">
+        <RequireFingerContacts />
+      </Delay>
+      <GripAlignment phase="PLACE_PHASE" step="VALIDATE_HELD_MODEL" step_index="10" />
+      <AttachPayload grasp_height_offset="0.12" grasp_depth="0.055" use_grip_center="true" object_id="target_payload" attached_link="ur5e_tool0" phase="PLACE_PHASE" step="VERIFY_HIGH_PAYLOAD" step_index="10" strict_touch_links="true" />
+      <PlanPlace grasp_height_offset="0.12" preserve_grip_center="true" transfer_planner="PTP" clearance_retreat="true" clearance_pose="{checked_clearance_pose}" withdraw_pose="{checked_withdraw_pose}" verify_from_current="true" release_pose="{checked_place_pose}" target_pose="{place_pose}" approach_joints="{verified_high_joints}" approach_offset="{place_approach_offset}" transfer_padding="0.020" />
+      <MoveArm target_pose="{checked_place_pose}" planner_id="LIN" phase="PLACE_PHASE" step="EXECUTE_PLACE" step_index="10" />
+      <RequireFingerContacts step_index="10" floor_contact="{release_floor_contact}" supported_center_z="{release_supported_z}" />
+      <HoldMeasuredArm group="hand" />
+      <GripAlignment phase="PLACE_PHASE" step="VALIDATE_HELD_MODEL" step_index="10" />
+      <AttachPayload supported_center_z="{release_supported_z}" settle_grip="true" grasp_height_offset="0.12" grasp_depth="0.055" use_grip_center="true" object_id="target_payload" attached_link="ur5e_tool0" phase="PLACE_PHASE" step="REFRESH_SUPPORTED_PAYLOAD" step_index="10" strict_touch_links="true" />
+      <PlanPlace supported_release="{release_floor_contact}" release_reference="{checked_place_pose}" release_from_current="true" retreat_height="0.875" grasp_height_offset="0.12" preserve_grip_center="true" transfer_planner="PTP" clearance_retreat="true" verify_from_current="true" clearance_pose="{checked_clearance_pose}" withdraw_pose="{checked_withdraw_pose}" release_pose="{supported_checked_pose}" target_pose="{place_pose}" approach_joints="{release_checked_joints}" approach_offset="{place_approach_offset}" transfer_padding="0.020" />
+      <HoldMeasuredArm />
+      <RequireFingerContacts step_index="10" floor_contact="{release_floor_contact}" supported_center_z="{release_supported_z}" />
+      <HoldMeasuredArm group="hand" />
+      <GripAlignment phase="PLACE_PHASE" step="VALIDATE_HELD_MODEL" step_index="10" />
+      <AttachPayload supported_center_z="{release_supported_z}" settle_grip="true" grasp_height_offset="0.12" grasp_depth="0.055" use_grip_center="true" object_id="target_payload" attached_link="ur5e_tool0" phase="PLACE_PHASE" step="REFRESH_SUPPORTED_PAYLOAD" step_index="10" strict_touch_links="true" />
+      <PlanPlace supported_release="{release_floor_contact}" release_reference="{checked_place_pose}" release_from_current="true" retreat_height="0.875" grasp_height_offset="0.12" preserve_grip_center="true" transfer_planner="PTP" clearance_retreat="true" verify_from_current="true" clearance_pose="{checked_clearance_pose}" withdraw_pose="{checked_withdraw_pose}" release_pose="{supported_checked_pose}" target_pose="{place_pose}" approach_joints="{release_checked_joints}" approach_offset="{place_approach_offset}" transfer_padding="0.020" />
+      <GripperControl command="open" opening_position="0.06" preserve_center="true" phase="PLACE_PHASE" step="EXECUTE_PLACE" step_index="10" />
+      <DetachPayload keep_world="true" object_id="target_payload" attached_link="ur5e_tool0" phase="PLACE_PHASE" step="DETACH_PAYLOAD" step_index="11" />
+      <MoveArm target_pose="{checked_clearance_pose}" velocity_scaling="0.05" acceleration_scaling="0.05" planner_id="LIN" phase="PLACE_PHASE" step="CLEAR_RELEASE" step_index="11" />
+      <MoveArm target_pose="{checked_withdraw_pose}" planner_id="LIN" phase="PLACE_PHASE" step="RETREAT_PLACE" step_index="11" />
+      <MoveArm named_pose="stowed" phase="PLACE_PHASE" step="STOW_ARM_PLACE" step_index="12" />
+    </Sequence>
+  </BehaviorTree>
+</root>

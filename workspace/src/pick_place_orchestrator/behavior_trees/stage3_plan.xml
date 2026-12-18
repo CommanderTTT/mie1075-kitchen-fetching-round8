@@ -1,0 +1,2 @@
+<root BTCPP_format="4"><BehaviorTree ID="Stage3Plan"><Sequence><PerceptionAcquire target_class="yellow_cylinder" output_frame="base_link" target_pose="{pick_pose}"/>
+<PlanGrasp target_pose="{pick_pose}"/></Sequence></BehaviorTree></root>

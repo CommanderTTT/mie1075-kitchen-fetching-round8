@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root BTCPP_format="4"><BehaviorTree ID="Stage3OpeningPlanOnly"><Sequence><TargetAcquisition pose="{place_pose}" phase="PLACE_PHASE" step="OPENING_OFFLINE_ONLY" step_index="10" /><PlanPlace grasp_height_offset="0.12" preserve_grip_center="true" transfer_planner="PTP" clearance_retreat="true" retreat_height="0.875" verify_from_current="false" target_pose="{place_pose}" approach_joints="{checked_joints}" approach_offset="{checked_offset}" release_pose="{checked_release}" transfer_padding="0.020" /></Sequence></BehaviorTree></root>

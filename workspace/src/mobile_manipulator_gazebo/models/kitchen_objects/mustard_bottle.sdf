@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="mustard_bottle">
+    <static>false</static>
+    <link name="link">
+      <inertial>
+        <pose>0 0 -0.013656562450404697 0 0 0</pose>
+        <mass>0.15</mass>
+        <inertia>
+          <ixx>0.00034413776679069957</ixx>
+          <iyy>0.00034413776679069957</iyy>
+          <izz>5.883810109506427e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="body">
+        <pose>0 0 -0.024999999999999994 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.029</radius>
+            <length>0.13</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="body">
+        <pose>0 0 -0.024999999999999994 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.029</radius>
+            <length>0.13</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1.0 0.22 0.015 1.0</ambient>
+          <diffuse>1.0 0.22 0.015 1.0</diffuse>
+        </material>
+      </visual>
+      <collision name="shoulder_1">
+        <pose>0 0 0.04250000000000001 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.027</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="shoulder_1">
+        <pose>0 0 0.04250000000000001 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.027</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1.0 0.22 0.015 1.0</ambient>
+          <diffuse>1.0 0.22 0.015 1.0</diffuse>
+        </material>
+      </visual>
+      <collision name="shoulder_2">
+        <pose>0 0 0.047500000000000014 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.023</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="shoulder_2">
+        <pose>0 0 0.047500000000000014 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.023</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1.0 0.22 0.015 1.0</ambient>
+          <diffuse>1.0 0.22 0.015 1.0</diffuse>
+        </material>
+      </visual>
+      <collision name="shoulder_3">
+        <pose>0 0 0.05250000000000002 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.019</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="shoulder_3">
+        <pose>0 0 0.05250000000000002 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.019</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1.0 0.22 0.015 1.0</ambient>
+          <diffuse>1.0 0.22 0.015 1.0</diffuse>
+        </material>
+      </visual>
+      <collision name="shoulder_4">
+        <pose>0 0 0.05750000000000002 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.015</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="shoulder_4">
+        <pose>0 0 0.05750000000000002 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.015</radius>
+            <length>0.005</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1.0 0.22 0.015 1.0</ambient>
+          <diffuse>1.0 0.22 0.015 1.0</diffuse>
+        </material>
+      </visual>
+      <collision name="neck">
+        <pose>0 0 0.065 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.013</radius>
+            <length>0.01</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="neck">
+        <pose>0 0 0.065 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.013</radius>
+            <length>0.01</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.8 0.12 0.01 1.0</ambient>
+          <diffuse>0.8 0.12 0.01 1.0</diffuse>
+        </material>
+      </visual>
+      <collision name="closed_cap">
+        <pose>0 0 0.08000000000000002 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.017</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="closed_cap">
+        <pose>0 0 0.08000000000000002 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.017</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.16 0.07 0.025 1.0</ambient>
+          <diffuse>0.16 0.07 0.025 1.0</diffuse>
+        </material>
+      </visual>
+      <visual name="plain_label">
+        <pose>0 -0.029400000000000003 -0.024999999999999994 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>.030 .0005 .028</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.93 .91 .80 1</ambient>
+          <diffuse>.93 .91 .80 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://kitchen_objects/mustard_bottle_label.png</albedo_map>
+              <roughness>.9</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

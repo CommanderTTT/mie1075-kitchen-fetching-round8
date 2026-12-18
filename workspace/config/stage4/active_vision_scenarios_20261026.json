@@ -1,0 +1,198 @@
+{
+  "seed": 107528,
+  "scenarios": [
+    {
+      "id": 500,
+      "split": "development",
+      "yellow": [
+        4.5,
+        4.0,
+        0.8
+      ],
+      "blue": [
+        4.69,
+        3.91,
+        0.67
+      ],
+      "yaw": 0.2,
+      "light": 0.85,
+      "robot_spawn": [
+        4.5,
+        3.18,
+        0.15,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "joint_values": {
+        "ur5e_shoulder_pan_joint": -2.181878685,
+        "ur5e_shoulder_lift_joint": -2.715288368,
+        "ur5e_elbow_joint": 1.990366413,
+        "ur5e_wrist_1_joint": -2.416670698,
+        "ur5e_wrist_2_joint": 0.611082358,
+        "ur5e_wrist_3_joint": 1.570796327,
+        "finger_left_joint": 0.04,
+        "finger_right_joint": 0.04
+      },
+      "objects": [
+        {
+          "name": "workpiece",
+          "class": "yellow_cylinder",
+          "dimensions": [
+            0.03,
+            0.4
+          ]
+        },
+        {
+          "name": "blue_box",
+          "class": "blue_box",
+          "dimensions": [
+            0.1,
+            0.1,
+            0.14
+          ]
+        },
+        {
+          "name": "green_cylinder",
+          "class": "green_cylinder",
+          "dimensions": [
+            0.035,
+            0.2
+          ]
+        }
+      ],
+      "sensor": "unchanged real dynamic wrist RGB-D",
+      "target_runtime_source": "RGB-D only; fixture coordinates labels/evaluation only",
+      "observation_only": true
+    },
+    {
+      "id": 510,
+      "split": "test",
+      "yellow": [
+        4.475,
+        4.025,
+        0.8
+      ],
+      "blue": [
+        4.67,
+        3.935,
+        0.67
+      ],
+      "yaw": -0.34,
+      "light": 0.72,
+      "robot_spawn": [
+        4.5,
+        3.18,
+        0.15,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "joint_values": {
+        "ur5e_shoulder_pan_joint": -2.181878685,
+        "ur5e_shoulder_lift_joint": -2.715288368,
+        "ur5e_elbow_joint": 1.990366413,
+        "ur5e_wrist_1_joint": -2.416670698,
+        "ur5e_wrist_2_joint": 0.611082358,
+        "ur5e_wrist_3_joint": 1.570796327,
+        "finger_left_joint": 0.04,
+        "finger_right_joint": 0.04
+      },
+      "objects": [
+        {
+          "name": "workpiece",
+          "class": "yellow_cylinder",
+          "dimensions": [
+            0.03,
+            0.4
+          ]
+        },
+        {
+          "name": "blue_box",
+          "class": "blue_box",
+          "dimensions": [
+            0.1,
+            0.1,
+            0.14
+          ]
+        },
+        {
+          "name": "green_cylinder",
+          "class": "green_cylinder",
+          "dimensions": [
+            0.035,
+            0.2
+          ]
+        }
+      ],
+      "sensor": "unchanged real dynamic wrist RGB-D",
+      "target_runtime_source": "RGB-D only; fixture coordinates labels/evaluation only",
+      "observation_only": true
+    },
+    {
+      "id": 511,
+      "split": "test",
+      "yellow": [
+        4.525,
+        3.985,
+        0.8
+      ],
+      "blue": [
+        4.715,
+        3.895,
+        0.67
+      ],
+      "yaw": 0.67,
+      "light": 1.0,
+      "robot_spawn": [
+        4.5,
+        3.18,
+        0.15,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "joint_values": {
+        "ur5e_shoulder_pan_joint": -2.181878685,
+        "ur5e_shoulder_lift_joint": -2.715288368,
+        "ur5e_elbow_joint": 1.990366413,
+        "ur5e_wrist_1_joint": -2.416670698,
+        "ur5e_wrist_2_joint": 0.611082358,
+        "ur5e_wrist_3_joint": 1.570796327,
+        "finger_left_joint": 0.04,
+        "finger_right_joint": 0.04
+      },
+      "objects": [
+        {
+          "name": "workpiece",
+          "class": "yellow_cylinder",
+          "dimensions": [
+            0.03,
+            0.4
+          ]
+        },
+        {
+          "name": "blue_box",
+          "class": "blue_box",
+          "dimensions": [
+            0.1,
+            0.1,
+            0.14
+          ]
+        },
+        {
+          "name": "green_cylinder",
+          "class": "green_cylinder",
+          "dimensions": [
+            0.035,
+            0.2
+          ]
+        }
+      ],
+      "sensor": "unchanged real dynamic wrist RGB-D",
+      "target_runtime_source": "RGB-D only; fixture coordinates labels/evaluation only",
+      "observation_only": true
+    }
+  ],
+  "split_policy": "500 development;510,511 final heldout; never train on final; fixed before trials"
+}

@@ -1,0 +1,3 @@
+from setuptools import setup
+from glob import glob
+setup(name='perception_stage2',version='0.1.0',packages=['perception_stage2'],package_data={'perception_stage2':['kitchen_objects.json']},data_files=[('share/ament_index/resource_index/packages',['resource/perception_stage2']),('share/perception_stage2',['package.xml']),('share/perception_stage2/launch',glob('launch/*.launch.py')),('share/perception_stage2/config',glob('config/*'))],install_requires=['setuptools'],entry_points={'console_scripts':['perception_node = perception_stage2.node:main','docking_node = perception_stage2.docking:main','continuous_mission = perception_stage2.continuous:main']})

@@ -1,0 +1,36 @@
+{
+  "poses": {
+    "dock_ready": {
+      "ur5e_shoulder_pan_joint": -2.181878685,
+      "ur5e_shoulder_lift_joint": -2.715288368,
+      "ur5e_elbow_joint": 1.990366413,
+      "ur5e_wrist_1_joint": -2.416670698,
+      "ur5e_wrist_2_joint": 0.611082358,
+      "ur5e_wrist_3_joint": 1.570796327,
+      "finger_left_joint": 0.0,
+      "finger_right_joint": 0.0
+    },
+    "grasp_ready": {
+      "ur5e_shoulder_pan_joint": -0.279752698,
+      "ur5e_shoulder_lift_joint": -1.242651904,
+      "ur5e_elbow_joint": 1.827511766,
+      "ur5e_wrist_1_joint": -3.726452526,
+      "ur5e_wrist_2_joint": -1.291043628,
+      "ur5e_wrist_3_joint": 1.570796375,
+      "finger_left_joint": 0.04,
+      "finger_right_joint": 0.04
+    },
+    "approach": {
+      "ur5e_shoulder_pan_joint": -0.25568595769406277,
+      "ur5e_shoulder_lift_joint": -1.3618728176917523,
+      "ur5e_elbow_joint": 1.690548570208211,
+      "ur5e_wrist_1_joint": -3.4702684069055976,
+      "ur5e_wrist_2_joint": -1.2903147860246051,
+      "ur5e_wrist_3_joint": 1.570796326907788,
+      "finger_left_joint": 0.04,
+      "finger_right_joint": 0.04
+    }
+  },
+  "provenance": "dock_ready/grasp_ready from verified SRDF; approach from actual controller feedback 0.1wall seconds before GRASP in session_20261025_151655_487867. Values now tracked; legacy logs not needed for preparation.",
+  "read_only_source_controller_sha256": "8e1a38b93aae3ddea8f3beeafaf91a84859d74898309b4330cb2938237931a32"
+}

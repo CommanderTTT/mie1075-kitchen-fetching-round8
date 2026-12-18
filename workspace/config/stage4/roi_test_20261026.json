@@ -1,0 +1,36 @@
+{
+  "seed": 107527,
+  "scenes": [
+    {
+      "group": 400,
+      "split": "test",
+      "scene": "log/stage4/roi_geometry_20261026/scene_400",
+      "family": "dock_ready",
+      "configuration_sha256": "c91677973278d7cded11b730e22963f2988bef438232d9bc472bca0eec1ee039"
+    },
+    {
+      "group": 401,
+      "split": "test",
+      "scene": "log/stage4/roi_geometry_20261026/scene_401",
+      "family": "grasp_ready",
+      "configuration_sha256": "44f5bb5a9bab13f7b6a5ce135223bf89cba60c9320e4b6c0c62dc36b60fd1419"
+    },
+    {
+      "group": 402,
+      "split": "test",
+      "scene": "log/stage4/roi_geometry_20261026/scene_402",
+      "family": "approach",
+      "configuration_sha256": "64c353107e2eac525fb1c58cab05d7dbc90db37165f095f982fc8a3c5bb8bdfe"
+    },
+    {
+      "group": 403,
+      "split": "test",
+      "scene": "log/stage4/roi_geometry_20261026/scene_403",
+      "family": "dock_ready",
+      "configuration_sha256": "5d378a45f472f1550ccc96c1b721885c383d6b2b22d2df5a160820bfea9a767c"
+    }
+  ],
+  "status": "locked_before_collection_and_training",
+  "legacy_test_excluded": true,
+  "frames_per_group": 8
+}

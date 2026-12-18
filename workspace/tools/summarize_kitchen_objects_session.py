@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Conservative session inventory; never infers physical success from action status."""
+import json,datetime,hashlib
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];D=R/'docs/verification/kitchen_objects_quintic_20261027';rows=json.load(open(D/'trials.json'));full=[r for r in rows if r['kind'] in ['baseline','mission']];focused=[r for r in rows if r['kind'] not in ['baseline','mission']];data=[r for r in focused if r['kind']=='data'];weights=R/'runs/kitchen_objects_v2/weights/best.pt'
+summary={'full_attempts':len(full),'focused_attempts_including_prelaunch_abort':len(focused),'actual_focused_gazebo_starts':sum(bool(r.get('session')) for r in focused),'static_collection_starts':sum(bool(r.get('session')) for r in data),'static_collection_successes':sum(bool((r.get('collection') or {}).get('success')) for r in data),'new_object_execution_attempts':len([r for r in focused if r['kind']!='data']),'new_object_physical_grasps_verified':0,'new_object_deliveries_verified':0,'full_strict_successes':0,'source_policy':'All failures retained; no success inferred from controller/action response','new_weights_sha256':hashlib.sha256(weights.read_bytes()).hexdigest(),'dataset_images':json.load(open(D/'dataset_summary.json'))['images'],'trials':[{'id':r['id'],'kind':r['kind'],'status':r['status'],'session':r.get('session'),'wall_seconds':r.get('wall_seconds')} for r in rows]}
+(D/'session_summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps({k:v for k,v in summary.items() if k!='trials'},indent=2))

@@ -1,0 +1,7 @@
+parent_attempt,repeat_attempt,same_run_seed,settled_fixture_match,matched_both_pass
+r8_formal_01_rob01,r8_formal_19_rep_rob01,True,True,True
+r8_formal_05_obj02,r8_formal_20_rep_obj02,True,True,True
+r8_formal_09_com03,r8_formal_21_rep_com03,True,True,True
+r8_formal_10_rob04,r8_formal_22_rep_rob04,True,True,True
+r8_formal_14_obj05,r8_formal_23_rep_obj05,True,True,True
+r8_formal_18_com06,r8_formal_24_rep_com06,True,True,True

@@ -1,0 +1,248 @@
+{
+  "schema": "kitchen-rigid-v2-primitive-shoulder",
+  "support_z_m": 0.6,
+  "container_floor_z_m": 0.38,
+  "objects": {
+    "mustard_bottle": {
+      "height": 0.18,
+      "radius": 0.029,
+      "mass": 0.15,
+      "hsv": [
+        [
+          0,
+          110,
+          70
+        ],
+        [
+          14,
+          255,
+          255
+        ]
+      ],
+      "body_height": 0.13,
+      "grasp_height_offset": 0.0,
+      "grasp_band_from_bottom": [
+        0.04,
+        0.115
+      ],
+      "grasp_depth": 0.055,
+      "closing_position": 0.0225,
+      "parts": [
+        {
+          "name": "body",
+          "kind": "cylinder",
+          "bottom": 0.0,
+          "height": 0.13,
+          "radius": 0.029,
+          "color": [
+            1.0,
+            0.22,
+            0.015,
+            1.0
+          ]
+        },
+        {
+          "name": "shoulder_1",
+          "kind": "cylinder",
+          "bottom": 0.13,
+          "height": 0.005,
+          "radius": 0.027,
+          "color": [
+            1.0,
+            0.22,
+            0.015,
+            1.0
+          ]
+        },
+        {
+          "name": "shoulder_2",
+          "kind": "cylinder",
+          "bottom": 0.135,
+          "height": 0.005,
+          "radius": 0.023,
+          "color": [
+            1.0,
+            0.22,
+            0.015,
+            1.0
+          ]
+        },
+        {
+          "name": "shoulder_3",
+          "kind": "cylinder",
+          "bottom": 0.14,
+          "height": 0.005,
+          "radius": 0.019,
+          "color": [
+            1.0,
+            0.22,
+            0.015,
+            1.0
+          ]
+        },
+        {
+          "name": "shoulder_4",
+          "kind": "cylinder",
+          "bottom": 0.14500000000000002,
+          "height": 0.005,
+          "radius": 0.015,
+          "color": [
+            1.0,
+            0.22,
+            0.015,
+            1.0
+          ]
+        },
+        {
+          "name": "neck",
+          "kind": "cylinder",
+          "bottom": 0.15,
+          "height": 0.01,
+          "radius": 0.013,
+          "color": [
+            0.8,
+            0.12,
+            0.01,
+            1.0
+          ]
+        },
+        {
+          "name": "closed_cap",
+          "kind": "cylinder",
+          "bottom": 0.16,
+          "height": 0.02,
+          "radius": 0.017,
+          "color": [
+            0.16,
+            0.07,
+            0.025,
+            1.0
+          ]
+        }
+      ],
+      "top_tcp_offset_m": 0.1
+    },
+    "salt_jar": {
+      "height": 0.12,
+      "radius": 0.026,
+      "mass": 0.12,
+      "hsv": [
+        [
+          135,
+          80,
+          50
+        ],
+        [
+          165,
+          255,
+          255
+        ]
+      ],
+      "body_height": 0.1,
+      "grasp_height_offset": 0.0,
+      "grasp_band_from_bottom": [
+        0.025,
+        0.085
+      ],
+      "grasp_depth": 0.055,
+      "closing_position": 0.0195,
+      "parts": [
+        {
+          "name": "body",
+          "kind": "cylinder",
+          "bottom": 0.0,
+          "height": 0.1,
+          "radius": 0.026,
+          "color": [
+            0.58,
+            0.08,
+            0.65,
+            1.0
+          ]
+        },
+        {
+          "name": "closed_lid",
+          "kind": "cylinder",
+          "bottom": 0.1,
+          "height": 0.02,
+          "radius": 0.026,
+          "color": [
+            0.92,
+            0.92,
+            0.86,
+            1.0
+          ]
+        }
+      ],
+      "top_tcp_offset_m": 0.075
+    },
+    "tea_box": {
+      "display_name": "Sealed green tea box",
+      "shape": "box",
+      "height": 0.15,
+      "width": 0.05,
+      "depth": 0.04,
+      "radius": 0.032015621187164243,
+      "mass": 0.1,
+      "hsv": [
+        [
+          42,
+          90,
+          45
+        ],
+        [
+          85,
+          255,
+          255
+        ]
+      ],
+      "body_height": 0.15,
+      "grasp_height_offset": 0.04,
+      "grasp_band_from_bottom": [
+        0.025,
+        0.125
+      ],
+      "grasp_depth": 0.055,
+      "closing_position": 0.0185,
+      "parts": [
+        {
+          "name": "body",
+          "kind": "box",
+          "bottom": 0.0,
+          "height": 0.15,
+          "width": 0.05,
+          "depth": 0.04,
+          "color": [
+            0.04,
+            0.52,
+            0.1,
+            1.0
+          ]
+        }
+      ],
+      "top_tcp_offset_m": 0.09,
+      "pose_symmetry": "upright yaw modulo pi, opposing width faces",
+      "excluded_regions_from_bottom_m": [
+        [
+          0,
+          0.015
+        ],
+        [
+          0.135,
+          0.15
+        ]
+      ],
+      "physical_version": "tea-box-v1-frozen-before-physical-trials",
+      "perception_assumptions": "upright on observed support, near-complete wide vertical face, known dimensions; no hidden XY pose"
+    }
+  },
+  "assumptions": [
+    "Simplified sealed rigid objects, approximate uniform density, upright initial support.",
+    "Object origin is geometric bounding-cylinder centre, not COM or surface centroid.",
+    "Bodies, shoulder, neck and cap are disjoint collision solids meeting at shared faces.",
+    "MoveIt may use the full enclosing cylinder; caps/shoulder are not omitted or shrunk.",
+    "Properties fixed before physical testing; not measured commercial product values.",
+    "Strict final upright angle <=5degrees, inside container, stable >=10sim seconds after retreat.",
+    "Prototype frustum mesh caused OdeMesh startup SIGSEGV before valid data capture; final shoulder uses4 nonoverlapping cylinder steps, mass/friction/total dimensions unchanged."
+  ]
+}

@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Freeze actual source/runtime assets for a predeclared continuous cohort."""
+import argparse,json,hashlib,subprocess,os
+from pathlib import Path
+import yaml
+from ament_index_python.packages import get_package_prefix
+R=Path(__file__).resolve().parents[2];p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--candidate',default='RC1');a=p.parse_args();out=a.output.resolve();assert out.is_relative_to(R/'docs') and not out.exists();assert not subprocess.check_output(['git','diff','HEAD','--','src','tools','config']),'Commit reviewed runtime changes before freezing';prefixes={n:Path(get_package_prefix(n)) for n in ['perception_stage2','pick_place_orchestrator','base_placement_optimizer']};assert all(v==R/os.environ.get('CONTINUOUS_INSTALL_PREFIX','install/continuous_stove')/k for k,v in prefixes.items());files=set()
+for rel in subprocess.check_output(['git','ls-files','src','tools','config'],text=True).splitlines():
+ f=R/rel
+ if f.is_file() and f.suffix.lower() not in ['.md','.rst']:files.add(f)
+for prefix in prefixes.values():
+ for f in prefix.rglob('*'):
+  if f.is_file() and (f.suffix in ['.so','.py','.xml','.yaml','.json'] or f.name=='orchestrator_node'):files.add(f)
+scene=json.load(open(R/'log/continuous_stove_delivery/20261029_011738/P17_full_three_item_synchronized_A/scene/manifest.json'));weights=Path(scene['weights']);assert weights.is_file() and weights.is_relative_to(R);files.add(weights)
+def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+cfg=R/'config/continuous_delivery_targets.yaml';c=yaml.safe_load(cfg.read_text());assert c['targets']['stove_left_salt']['bottom_center_m']==[7.25,2.3,.9] and c['targets']['stove_right_mustard']['bottom_center_m']==[7.25,.5,.9] and c['targets']['existing_red_container']['bottom_center_m']==[4.5,-3.83,.38]
+manifest={'candidate':'continuous-stove-'+a.candidate,'control_source':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'branch':subprocess.check_output(['git','branch','--show-current'],text=True).strip(),'artifact_sha256':{str(f.relative_to(R)):sha(f) for f in sorted(files)},'targets_sha256':sha(cfg),'targets':c,'package_prefixes':{k:str(v) for k,v in prefixes.items()},'weights':str(weights.relative_to(R)),'weights_sha256':sha(weights),'sim_profile':'preserved RC4 usable overnight-v2; original1ms timestep/contact/dynamics/robot sensors; one live720p25simHz recording-only camera;77evaluation-only contact sensors1000Hz','perception_routes':{'salt_jar':['yolo11','baseline'],'mustard_bottle':['baseline','baseline'],'tea_box':['baseline','baseline']},'cohort_order':[{'id':a.candidate+'_A1','layout':'A'},{'id':a.candidate+'_B1','layout':'B'},{'id':a.candidate+'_B2','layout':'B'},{'id':a.candidate+'_A2','layout':'A'}],'seed_policy':'Fresh independent initialization; stochastic seeds not explicitly set, no statistical-independence claim','deadline_local':'2026-10-29T09:17:38-04:00','acceptance':'FROZEN_COHORT_PLAN.md plus hashed evaluator; no failed attempts discarded','floor_policy':'Normal ground-support plane excluded from obstacle contact sensors; unchanged native collision floor/wheel rules, per-payload floor contact remains forbidden'};out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(manifest,indent=2));print(json.dumps({'manifest':str(out),'artifacts':len(files),'control_source':manifest['control_source'],'targets_sha256':manifest['targets_sha256']},indent=2))

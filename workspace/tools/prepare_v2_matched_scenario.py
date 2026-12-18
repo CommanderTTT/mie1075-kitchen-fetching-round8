@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Fresh fixture from a previously validated frozen scenario; no live reset."""
+import argparse,json,subprocess,sys,hashlib,math,xml.etree.ElementTree as E
+from pathlib import Path
+import yaml,cv2,numpy as np
+R=Path(__file__).resolve().parents[1];p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--scenario',type=Path,required=True);p.add_argument('--profile',choices=['original','v2'],required=True);p.add_argument('--rtf',type=float,choices=[1.,1.5,2.],required=True);p.add_argument('--analytic-laser',action='store_true');a=p.parse_args();out=a.output.resolve();assert out.is_relative_to(R) and not out.exists();cfg=json.load(open(a.scenario));assert cfg['static_setup_validation']['map_footprint_pass'] and cfg['method']=='baseline'
+mc=yaml.safe_load((R/'src/mobile_manipulator_gazebo/config/kitchen_stage1.yaml').read_text());im=cv2.imread(str(R/'src/mobile_manipulator_gazebo/config'/mc['image']),0);q=cfg['robot_spawn'];angle=q[5];c,s=math.cos(angle),math.sin(angle);pts=np.array([[x,y] for x in np.linspace(-.505,.505,45) for y in np.linspace(-.36,.36,32)])@np.array([[c,s],[-s,c]])+q[:2];ij=np.floor((pts-np.array(mc['origin'][:2]))/mc['resolution']).astype(int);rr=im.shape[0]-1-ij[:,1];assert np.all((rr>=0)&(rr<im.shape[0])&(ij[:,0]>=0)&(ij[:,0]<im.shape[1])) and np.all(im[rr,ij[:,0]]>200);assert .3-abs(cfg['dx'])-.03>.05 and .25-abs(cfg['dy'])-.03>.05
+cmd=[sys.executable,str(R/('tools/prepare_overnight_profile.py' if a.profile=='v2' else 'tools/prepare_stage4_performance.py')),'--output',str(out),'--rtf',str(a.rtf)]
+if a.profile=='original':cmd+=['--profile','original']
+subprocess.run(cmd,check=True);m=json.load(open(out/'manifest.json'));m.update(robot_spawn=q,dx=cfg['dx'],dy=cfg['dy'],object_setup_world=[4.5+cfg['dx'],4.+cfg['dy'],1.2],source_scenario_file=str(a.scenario),source_scenario_sha256=hashlib.sha256(a.scenario.read_bytes()).hexdigest(),scenario=cfg,initial_footprint_validated=True);m['performance']['analytic_scan_jacobian']=a.analytic_laser
+w=E.parse(out/'world.sdf');w.find("world/model[@name='workpiece']/pose").text=' '.join(map(str,m['object_setup_world']+[0,0,0]));w.write(out/'world.sdf',encoding='unicode',xml_declaration=True)
+nav=yaml.safe_load((out/'nav2_params.yaml').read_text());nav['amcl']['ros__parameters']['initial_pose'].update(x=q[0],y=q[1],yaw=q[5]);(out/'nav2_params.yaml').write_text(yaml.safe_dump(nav,sort_keys=False));(out/'manifest.json').write_text(json.dumps(m,indent=2)+'\n');print(out)

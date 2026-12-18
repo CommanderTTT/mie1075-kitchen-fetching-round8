@@ -1,0 +1,7 @@
+<root BTCPP_format="4"><BehaviorTree ID="InitialNavigationProbe"><Sequence>
+<SupportContact enable="true" wheel_floor_only="true"/>
+<TargetAcquisition pose="{pick_pose}" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3"/>
+<OptimizePose pose="{pick_pose}" optimized_pose="{optimized_pick_base_pose}" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3"/>
+<NavigateToPose pose="{optimized_pick_base_pose}" approach_only="false" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3"/>
+<RelocalizeDock pickup="true"/>
+</Sequence></BehaviorTree></root>

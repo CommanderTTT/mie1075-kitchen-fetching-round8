@@ -1,0 +1,59 @@
+{
+  "id": "expanded_pA_yN_oB_r1",
+  "robot_condition": "A",
+  "object_condition": "B",
+  "robot_spawn": [
+    4.5,
+    2.5,
+    0.15,
+    0,
+    0,
+    1.5707963267948966
+  ],
+  "dx": -0.04,
+  "dy": -0.02,
+  "settled_object_nominal": [
+    4.46,
+    3.98,
+    0.8
+  ],
+  "object_initial_spawn_z": 1.2,
+  "object_orientation_rpy": [
+    0,
+    0,
+    0
+  ],
+  "requested_class": "yellow_cylinder",
+  "method": "baseline",
+  "planner": "navfn_astar",
+  "seed": 10752699,
+  "repetition": 1,
+  "timeout_wall_seconds": 900,
+  "headless": true,
+  "baseline_ref": "stage3-physical-success-20261024",
+  "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+  "weights": "",
+  "static_setup_validation": {
+    "support_footprint_pass": true,
+    "support_height_m": 0.6,
+    "support_collision_size_m": [
+      0.6,
+      0.5,
+      0.6
+    ],
+    "support_edge_margins_xy_m": [
+      0.23,
+      0.2
+    ],
+    "cylinder_radius_m": 0.03,
+    "cylinder_height_m": 0.4,
+    "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+    "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics.",
+    "map_footprint_pass": true,
+    "map_sha256": "398ad03c116c5763319398b4deae212b48e8120983f1bc9d4d0e2721e3137a16",
+    "orientation_independent_from_position": true
+  },
+  "orientation_condition": "N",
+  "cohort": "original_physics_baseline_expanded_v2_startup_gate",
+  "seed_scope": "matrix ordering only; Gazebo/ROS default scheduling not claimed deterministic"
+}

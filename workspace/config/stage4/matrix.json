@@ -1,0 +1,430 @@
+{
+  "scenarios": [
+    {
+      "id": "baseline_rA_oA_rep1",
+      "robot_condition": "A",
+      "object_condition": "A",
+      "robot_spawn": [
+        4.5,
+        2.5,
+        0.15,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "dx": -0.08,
+      "dy": 0.03,
+      "settled_object_nominal": [
+        4.42,
+        4.03,
+        0.8
+      ],
+      "object_initial_spawn_z": 1.2,
+      "object_orientation_rpy": [
+        0,
+        0,
+        0
+      ],
+      "requested_class": "yellow_cylinder",
+      "method": "baseline",
+      "planner": "navfn_astar",
+      "seed": 1075,
+      "repetition": 1,
+      "timeout_wall_seconds": 900,
+      "headless": true,
+      "baseline_ref": "stage3-physical-success-20261024",
+      "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+      "weights": "",
+      "static_setup_validation": {
+        "support_footprint_pass": true,
+        "support_height_m": 0.6,
+        "support_collision_size_m": [
+          0.6,
+          0.5,
+          0.6
+        ],
+        "support_edge_margins_xy_m": [
+          0.18999999999999992,
+          0.18999999999999975
+        ],
+        "cylinder_radius_m": 0.03,
+        "cylinder_height_m": 0.4,
+        "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+        "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics."
+      }
+    },
+    {
+      "id": "baseline_rA_oB_rep1",
+      "robot_condition": "A",
+      "object_condition": "B",
+      "robot_spawn": [
+        4.5,
+        2.5,
+        0.15,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "dx": -0.04,
+      "dy": -0.02,
+      "settled_object_nominal": [
+        4.46,
+        3.98,
+        0.8
+      ],
+      "object_initial_spawn_z": 1.2,
+      "object_orientation_rpy": [
+        0,
+        0,
+        0
+      ],
+      "requested_class": "yellow_cylinder",
+      "method": "baseline",
+      "planner": "navfn_astar",
+      "seed": 1075,
+      "repetition": 1,
+      "timeout_wall_seconds": 900,
+      "headless": true,
+      "baseline_ref": "stage3-physical-success-20261024",
+      "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+      "weights": "",
+      "static_setup_validation": {
+        "support_footprint_pass": true,
+        "support_height_m": 0.6,
+        "support_collision_size_m": [
+          0.6,
+          0.5,
+          0.6
+        ],
+        "support_edge_margins_xy_m": [
+          0.22999999999999995,
+          0.19999999999999998
+        ],
+        "cylinder_radius_m": 0.03,
+        "cylinder_height_m": 0.4,
+        "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+        "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics."
+      }
+    },
+    {
+      "id": "baseline_rB_oA_rep1",
+      "robot_condition": "B",
+      "object_condition": "A",
+      "robot_spawn": [
+        4.4,
+        2.4,
+        0.15,
+        0,
+        0,
+        1.6207963267948966
+      ],
+      "dx": -0.08,
+      "dy": 0.03,
+      "settled_object_nominal": [
+        4.42,
+        4.03,
+        0.8
+      ],
+      "object_initial_spawn_z": 1.2,
+      "object_orientation_rpy": [
+        0,
+        0,
+        0
+      ],
+      "requested_class": "yellow_cylinder",
+      "method": "baseline",
+      "planner": "navfn_astar",
+      "seed": 1075,
+      "repetition": 1,
+      "timeout_wall_seconds": 900,
+      "headless": true,
+      "baseline_ref": "stage3-physical-success-20261024",
+      "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+      "weights": "",
+      "static_setup_validation": {
+        "support_footprint_pass": true,
+        "support_height_m": 0.6,
+        "support_collision_size_m": [
+          0.6,
+          0.5,
+          0.6
+        ],
+        "support_edge_margins_xy_m": [
+          0.18999999999999992,
+          0.18999999999999975
+        ],
+        "cylinder_radius_m": 0.03,
+        "cylinder_height_m": 0.4,
+        "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+        "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics."
+      }
+    },
+    {
+      "id": "baseline_rB_oB_rep1",
+      "robot_condition": "B",
+      "object_condition": "B",
+      "robot_spawn": [
+        4.4,
+        2.4,
+        0.15,
+        0,
+        0,
+        1.6207963267948966
+      ],
+      "dx": -0.04,
+      "dy": -0.02,
+      "settled_object_nominal": [
+        4.46,
+        3.98,
+        0.8
+      ],
+      "object_initial_spawn_z": 1.2,
+      "object_orientation_rpy": [
+        0,
+        0,
+        0
+      ],
+      "requested_class": "yellow_cylinder",
+      "method": "baseline",
+      "planner": "navfn_astar",
+      "seed": 1075,
+      "repetition": 1,
+      "timeout_wall_seconds": 900,
+      "headless": true,
+      "baseline_ref": "stage3-physical-success-20261024",
+      "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+      "weights": "",
+      "static_setup_validation": {
+        "support_footprint_pass": true,
+        "support_height_m": 0.6,
+        "support_collision_size_m": [
+          0.6,
+          0.5,
+          0.6
+        ],
+        "support_edge_margins_xy_m": [
+          0.22999999999999995,
+          0.19999999999999998
+        ],
+        "cylinder_radius_m": 0.03,
+        "cylinder_height_m": 0.4,
+        "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+        "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics."
+      }
+    },
+    {
+      "id": "yolo11_rA_oA_rep1",
+      "robot_condition": "A",
+      "object_condition": "A",
+      "robot_spawn": [
+        4.5,
+        2.5,
+        0.15,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "dx": -0.08,
+      "dy": 0.03,
+      "settled_object_nominal": [
+        4.42,
+        4.03,
+        0.8
+      ],
+      "object_initial_spawn_z": 1.2,
+      "object_orientation_rpy": [
+        0,
+        0,
+        0
+      ],
+      "requested_class": "yellow_cylinder",
+      "method": "yolo11",
+      "planner": "navfn_astar",
+      "seed": 1075,
+      "repetition": 1,
+      "timeout_wall_seconds": 900,
+      "headless": true,
+      "baseline_ref": "stage3-physical-success-20261024",
+      "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+      "weights": "runs/perception_stage2/yolo11n/weights/best.pt",
+      "static_setup_validation": {
+        "support_footprint_pass": true,
+        "support_height_m": 0.6,
+        "support_collision_size_m": [
+          0.6,
+          0.5,
+          0.6
+        ],
+        "support_edge_margins_xy_m": [
+          0.18999999999999992,
+          0.18999999999999975
+        ],
+        "cylinder_radius_m": 0.03,
+        "cylinder_height_m": 0.4,
+        "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+        "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics."
+      }
+    },
+    {
+      "id": "yolo11_rA_oB_rep1",
+      "robot_condition": "A",
+      "object_condition": "B",
+      "robot_spawn": [
+        4.5,
+        2.5,
+        0.15,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "dx": -0.04,
+      "dy": -0.02,
+      "settled_object_nominal": [
+        4.46,
+        3.98,
+        0.8
+      ],
+      "object_initial_spawn_z": 1.2,
+      "object_orientation_rpy": [
+        0,
+        0,
+        0
+      ],
+      "requested_class": "yellow_cylinder",
+      "method": "yolo11",
+      "planner": "navfn_astar",
+      "seed": 1075,
+      "repetition": 1,
+      "timeout_wall_seconds": 900,
+      "headless": true,
+      "baseline_ref": "stage3-physical-success-20261024",
+      "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+      "weights": "runs/perception_stage2/yolo11n/weights/best.pt",
+      "static_setup_validation": {
+        "support_footprint_pass": true,
+        "support_height_m": 0.6,
+        "support_collision_size_m": [
+          0.6,
+          0.5,
+          0.6
+        ],
+        "support_edge_margins_xy_m": [
+          0.22999999999999995,
+          0.19999999999999998
+        ],
+        "cylinder_radius_m": 0.03,
+        "cylinder_height_m": 0.4,
+        "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+        "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics."
+      }
+    },
+    {
+      "id": "yolo11_rB_oA_rep1",
+      "robot_condition": "B",
+      "object_condition": "A",
+      "robot_spawn": [
+        4.4,
+        2.4,
+        0.15,
+        0,
+        0,
+        1.6207963267948966
+      ],
+      "dx": -0.08,
+      "dy": 0.03,
+      "settled_object_nominal": [
+        4.42,
+        4.03,
+        0.8
+      ],
+      "object_initial_spawn_z": 1.2,
+      "object_orientation_rpy": [
+        0,
+        0,
+        0
+      ],
+      "requested_class": "yellow_cylinder",
+      "method": "yolo11",
+      "planner": "navfn_astar",
+      "seed": 1075,
+      "repetition": 1,
+      "timeout_wall_seconds": 900,
+      "headless": true,
+      "baseline_ref": "stage3-physical-success-20261024",
+      "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+      "weights": "runs/perception_stage2/yolo11n/weights/best.pt",
+      "static_setup_validation": {
+        "support_footprint_pass": true,
+        "support_height_m": 0.6,
+        "support_collision_size_m": [
+          0.6,
+          0.5,
+          0.6
+        ],
+        "support_edge_margins_xy_m": [
+          0.18999999999999992,
+          0.18999999999999975
+        ],
+        "cylinder_radius_m": 0.03,
+        "cylinder_height_m": 0.4,
+        "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+        "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics."
+      }
+    },
+    {
+      "id": "yolo11_rB_oB_rep1",
+      "robot_condition": "B",
+      "object_condition": "B",
+      "robot_spawn": [
+        4.4,
+        2.4,
+        0.15,
+        0,
+        0,
+        1.6207963267948966
+      ],
+      "dx": -0.04,
+      "dy": -0.02,
+      "settled_object_nominal": [
+        4.46,
+        3.98,
+        0.8
+      ],
+      "object_initial_spawn_z": 1.2,
+      "object_orientation_rpy": [
+        0,
+        0,
+        0
+      ],
+      "requested_class": "yellow_cylinder",
+      "method": "yolo11",
+      "planner": "navfn_astar",
+      "seed": 1075,
+      "repetition": 1,
+      "timeout_wall_seconds": 900,
+      "headless": true,
+      "baseline_ref": "stage3-physical-success-20261024",
+      "baseline_sha": "a88eeadd3da5d4eb90e6f47534a00f24317a4203",
+      "weights": "runs/perception_stage2/yolo11n/weights/best.pt",
+      "static_setup_validation": {
+        "support_footprint_pass": true,
+        "support_height_m": 0.6,
+        "support_collision_size_m": [
+          0.6,
+          0.5,
+          0.6
+        ],
+        "support_edge_margins_xy_m": [
+          0.22999999999999995,
+          0.19999999999999998
+        ],
+        "cylinder_radius_m": 0.03,
+        "cylinder_height_m": 0.4,
+        "robot_initial_clear_region": "validated pickup-approach aisle; exact map footprint checked by runner",
+        "notes": "z=1.2 initial drop matches successful fixture; settled pose evaluated independently. Seed describes configuration, not deterministic physics."
+      }
+    }
+  ],
+  "design": "2 robot x 2 object x 2 detector; one repetition each; same Navfn A* and physics",
+  "limit": 10
+}

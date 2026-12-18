@@ -1,0 +1,22 @@
+# Goal
+geometry_msgs/PoseStamped target_pose
+bool local_manipulation
+string target_class
+float64[] nominal_dock_pose
+bool has_excluded_candidate
+int32 excluded_candidate
+uint64 request_id
+---
+# Result
+bool success
+string error_reason
+geometry_msgs/PoseStamped base_pose
+float32 manipulability_score
+float32 path_distance
+float32 composite_score
+int32 selected_candidate
+geometry_msgs/PoseStamped[] preview_poses
+int32[] preview_candidate_ids
+---
+# Feedback
+string current_phase

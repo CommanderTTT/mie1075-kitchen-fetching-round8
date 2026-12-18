@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="Stage3Delivery">
+    <Sequence>
+      <SupportContact enable="true" wheel_floor_only="true" />
+      <TargetAcquisition pose="{pick_pose}" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3" />
+      <OptimizePose pose="{pick_pose}" optimized_pose="{optimized_pick_base_pose}" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3" />
+      <NavigateToPose pose="{optimized_pick_base_pose}" approach_only="false" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3" />
+      <RelocalizeDock pickup="true" />
+      <MoveArm named_pose="dock_ready" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3" />
+      <PerceptionAcquire target_class="yellow_cylinder" output_frame="map" target_pose="{pick_pose}" />
+      <PlanGrasp grasp_height_offset="0.14" lift_planner="LIN" transport_planner="LIN" transport_pose="stage3_transport" grasp_depth="0.055" target_pose="{pick_pose}" strict_touch_links="true" />
+      <GripperControl command="open" phase="PICK_PHASE" step="OPEN" step_index="4" />
+      <MoveArm named_pose="grasp_ready" planner_id="PTP" phase="PICK_PHASE" step="SEED" step_index="4" />
+      <MoveArm target_pose="{pick_pose}" x_offset="0.20" z_offset="0.14" planner_id="PTP" phase="PICK_PHASE" step="APPROACH" step_index="4" />
+      <PerceptionAcquire target_class="yellow_cylinder" output_frame="map" reference_pose="{pick_pose}" target_pose="{pick_pose}" />
+      <MoveArm target_pose="{pick_pose}" max_target_age="1.0" z_offset="0.14" x_offset="0.055" planner_id="LIN" velocity_scaling="0.15" acceleration_scaling="0.15" phase="PICK_PHASE" step="GRASP" step_index="4" />
+      <GripperControl command="close" phase="PICK_PHASE" step="CLOSE" step_index="4" closing_position="0.0235" />
+      <RequireFingerContacts />
+      <GripAlignment />
+      <AttachPayload grasp_height_offset="0.14" grasp_depth="0.055" use_grip_center="true" object_id="target_payload" attached_link="ur5e_tool0" phase="PICK_PHASE" step="ATTACH" step_index="5" strict_touch_links="true" />
+      <SupportContact enable="true" />
+      <MoveArm target_pose="{pick_pose}" x_offset="0.055" z_offset="0.29000000000000004" planner_id="LIN" velocity_scaling="0.10" acceleration_scaling="0.10" phase="PICK_PHASE" step="LIFT" step_index="5" />
+      <SupportContact enable="false" />
+      <RequireFingerContacts />
+      <MoveArm named_pose="stage3_transport" planner_id="LIN" phase="PICK_PHASE" step="RETREAT" step_index="6" />
+      <RequireFingerContacts />
+    </Sequence>
+  </BehaviorTree>
+</root>

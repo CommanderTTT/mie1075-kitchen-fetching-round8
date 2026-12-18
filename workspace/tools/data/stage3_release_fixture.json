@@ -1,0 +1,26 @@
+{
+  "joints": {
+    "ur5e_shoulder_pan_joint": 3.336698359803112,
+    "ur5e_shoulder_lift_joint": -2.3148198130952604,
+    "ur5e_elbow_joint": -0.9353326570525395,
+    "ur5e_wrist_1_joint": -3.0330328374050057,
+    "ur5e_wrist_2_joint": -1.3756906205431976,
+    "ur5e_wrist_3_joint": -1.570796334179747,
+    "finger_left_joint": 0.06,
+    "finger_right_joint": 0.06
+  },
+  "robot_spawn": [
+    4.5,
+    -3.18,
+    0,
+    0,
+    0,
+    -1.5707963267948966
+  ],
+  "object_setup_world": [
+    4.500619586629857,
+    -4.042954560024914,
+    0.58
+  ],
+  "provenance": "trial37 recorded release configuration; initialization only, no runtime truth input"
+}

@@ -1,0 +1,8 @@
+# Install into a dev-local isolated environment, never system ROS Python.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+ultralytics==8.4.184
+numpy==1.26.4
+opencv-python==4.11.0.86
+scipy==1.17.1

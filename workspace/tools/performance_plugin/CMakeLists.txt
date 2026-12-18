@@ -1,0 +1,32 @@
+cmake_minimum_required(VERSION 3.16)
+project(stage4_timing_probe LANGUAGES CXX)
+find_package(gz-sim8 REQUIRED)
+find_package(gz-plugin2 REQUIRED COMPONENTS register)
+add_library(stage4_timing_probe SHARED timing.cpp)
+target_compile_features(stage4_timing_probe PRIVATE cxx_std_17)
+target_link_libraries(stage4_timing_probe PRIVATE gz-sim8::gz-sim8 gz-plugin2::register)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+add_executable(stage4_sensor_counter sensors.cpp)
+ament_target_dependencies(stage4_sensor_counter rclcpp sensor_msgs)
+target_compile_features(stage4_sensor_counter PRIVATE cxx_std_17)
+
+find_package(gz-transport13 REQUIRED)
+find_package(gz-msgs10 REQUIRED)
+target_link_libraries(stage4_sensor_counter gz-transport13::gz-transport13 gz-msgs10::gz-msgs10)
+
+find_package(ros_gz_bridge REQUIRED)
+add_library(mie1075_native_clock SHARED native_clock.cpp)
+target_compile_features(mie1075_native_clock PRIVATE cxx_std_17)
+target_link_libraries(mie1075_native_clock gz-sim8::gz-sim8 gz-plugin2::register)
+ament_target_dependencies(mie1075_native_clock rclcpp ros_gz_bridge)
+
+find_package(nlohmann_json REQUIRED)
+add_library(mie1075_native_physical_evidence SHARED native_physical_evidence.cpp)
+target_compile_features(mie1075_native_physical_evidence PRIVATE cxx_std_17)
+target_link_libraries(mie1075_native_physical_evidence gz-sim8::gz-sim8
+  gz-plugin2::register gz-msgs10::gz-msgs10 nlohmann_json::nlohmann_json)
+
+find_package(ros_gz_interfaces REQUIRED)
+ament_target_dependencies(mie1075_native_physical_evidence rclcpp ros_gz_bridge ros_gz_interfaces)

@@ -1,0 +1,51 @@
+{
+  "mustard_bottle": {
+    "height_m": 0.18,
+    "diameter_m": 0.058,
+    "mass_kg": 0.15,
+    "com_from_bottom_m": 0.0763434375495953,
+    "inertia_kg_m2": {
+      "ixx": 0.00034413776679069957,
+      "iyy": 0.00034413776679069957,
+      "izz": 5.883810109506427e-05
+    },
+    "origin": "bounding-cylinder geometric centre",
+    "grasp_band_from_bottom": [
+      0.04,
+      0.115
+    ],
+    "collision_parts": [
+      "body",
+      "shoulder_1",
+      "shoulder_2",
+      "shoulder_3",
+      "shoulder_4",
+      "neck",
+      "closed_cap"
+    ],
+    "collision_friction_fixed_mu": 1.0,
+    "mass_model": "approximate uniform density across disjoint solids,2000 axial slices per part; no commercial product measurement"
+  },
+  "salt_jar": {
+    "height_m": 0.12,
+    "diameter_m": 0.052,
+    "mass_kg": 0.12,
+    "com_from_bottom_m": 0.05999999999999999,
+    "inertia_kg_m2": {
+      "ixx": 0.000164279979,
+      "iyy": 0.000164279979,
+      "izz": 4.0560000000000005e-05
+    },
+    "origin": "bounding-cylinder geometric centre",
+    "grasp_band_from_bottom": [
+      0.025,
+      0.085
+    ],
+    "collision_parts": [
+      "body",
+      "closed_lid"
+    ],
+    "collision_friction_fixed_mu": 1.0,
+    "mass_model": "approximate uniform density across disjoint solids,2000 axial slices per part; no commercial product measurement"
+  }
+}

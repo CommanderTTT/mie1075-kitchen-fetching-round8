@@ -1,0 +1,13 @@
+{
+  "source": "a3a3d1433ba981b808213a211960741adcc1fa6b",
+  "evaluator_sha256": "13eb5f9147be8a094ca892f0175de390e4ae2bc4863586ec9bcab443cfa915fc",
+  "model_hashes": {
+    "MIE1075_SEGMENTATION_MODEL": "2c9a49c555bc129b364c347fa97ad04b2360794a31222e98c3575b55766ef8c9",
+    "MIE1075_GRASP_RANKER": "8334ae8dc2e6056532e9708427fa1b129a4bcabda8d57eb908e4aef8c6fe0cae",
+    "MIE1075_R7_LIFT_FAMILY_RANKER": "e0e3ca18985e74c9bd4dd5b488b8392414488fedd9cd91f5c58f8f15b33892f7"
+  },
+  "source_tar_sha256": "3d2f1c6b708f0854cbcf7b457dcf46aae34c63e1f823180542b184ddbec7613a",
+  "installed_zip_sha256": "725f19c67c58a463e93ed48d2cf6af6693c945712c6448fb1bb03003c51e019b",
+  "validation_verdict_sha256": "fe853003898b54607cc7539e81f770ce8f0ec0f6011186d3880654f254540110",
+  "historical_formal_lock_sha256": "7e59e36ebdf2e5fb54d434f45484bb6c7f7324426a62a655639b769cde954762"
+}

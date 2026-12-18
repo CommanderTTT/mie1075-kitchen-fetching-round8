@@ -1,0 +1,12 @@
+/workspace/build/
+/workspace/install/
+/workspace/log/
+/runtime/baseline_python/
+/runtime/learning_python/
+/cache/
+/temp/
+/.receipts/
+__pycache__/
+*.py[cod]
+.env
+/models/*.pt

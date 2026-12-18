@@ -1,0 +1,41 @@
+version: mustard_loaded_P1
+class: mustard_bottle
+activation: stopped_after_grasp_before_loaded_Nav2_goal
+restoration: stopped_empty_stowed_after_release_before_unloaded_departure
+stationary_linear_m_s: 0.01
+stationary_angular_rad_s: 0.01
+stationary_hold_sim_s: 0.15
+nodes:
+  controller_server:
+    baseline:
+      FollowPath.desired_linear_vel: 0.35
+      FollowPath.rotate_to_heading_angular_vel: 0.4
+      FollowPath.max_angular_accel: 0.4
+    loaded:
+      FollowPath.desired_linear_vel: 0.20
+      FollowPath.rotate_to_heading_angular_vel: 0.20
+      FollowPath.max_angular_accel: 0.12
+  velocity_smoother:
+    baseline:
+      max_velocity: [0.35, 0.0, 0.5]
+      min_velocity: [-0.35, 0.0, -0.5]
+      max_accel: [0.25, 0.0, 0.4]
+      max_decel: [-0.25, 0.0, -0.4]
+    loaded:
+      max_velocity: [0.20, 0.0, 0.20]
+      min_velocity: [-0.20, 0.0, -0.20]
+      max_accel: [0.10, 0.0, 0.12]
+      max_decel: [-0.10, 0.0, -0.12]
+transport_qualification:
+  radial_padding_m: 0.020
+  axial_padding_m: 0.010
+  minimum_analytic_containment_margin_m: 0.0005
+  maximum_truth_interpolation_gap_sim_s: 0.08
+  scope: >-
+    Independent evaluation only, never runtime pose correction. For each real
+    cylinder primitive, bound its complete tilted cylinder inside the matching
+    positive-padded runtime-model cylinder: radial bound is centerXY + halfHeight
+    *sin(axisAngle)+radius; axial bound is abs(centerZ)+halfHeight*abs(cos)+radius*sin.
+    Every bound needs at least0.5mm remaining margin. Check source timestamps,
+    physical contacts, gripper retention and navigation footprint. This geometric
+    criterion is not the final upright5deg threshold. Salt/tea unchanged.

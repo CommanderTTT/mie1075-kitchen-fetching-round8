@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="Stage3Delivery">
+    <Sequence>
+      <SupportContact enable="true" wheel_floor_only="true" />
+      <TargetAcquisition pose="{pick_pose}" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3" />
+      <OptimizePose pose="{pick_pose}" optimized_pose="{optimized_pick_base_pose}" phase="PICK_PHASE" step="REACH_PICKUP" step_index="3" />
+      <GripperControl command="open" phase="PICK_PHASE" step="OPEN_OBSERVATION" step_index="4" />
+      <PerceptionAcquire target_class="{kitchen_target_class}" output_frame="map" target_pose="{pick_pose}" detector_route="{kitchen_initial_detector}" />
+      <PlanKitchenGrasp target_pose="{pick_pose}" pregrasp_joints="{checked_pregrasp_joints}" grasp_joints="{checked_grasp_joints}" lift_joints="{checked_lift_joints}" transport_joints="{checked_transport_joints}" require_transport="true" />
+      <MoveArm joint_positions="{checked_pregrasp_joints}" planner_id="PTP" velocity_scaling=".10" acceleration_scaling=".10" phase="PICK_PHASE" step="APPROACH" step_index="4" />
+      <PerceptionAcquire target_class="{kitchen_target_class}" output_frame="map" reference_pose="{pick_pose}" target_pose="{pick_pose}" reference_tolerance=".005" detector_route="{kitchen_close_detector}" />
+      <MoveArm target_pose="{pick_pose}" max_target_age="1.0" z_offset="{kitchen_grasp_height}" x_offset="0.055" planner_id="LIN" velocity_scaling="0.15" acceleration_scaling="0.15" phase="PICK_PHASE" step="GRASP" step_index="4" joint_positions="{checked_grasp_joints}" />
+      <GripperControl command="close" phase="PICK_PHASE" step="CLOSE" step_index="4" closing_position="{kitchen_closing_position}" />
+      <RequireFingerContacts />
+      <GripAlignment />
+      <AttachPayload grasp_height_offset="{kitchen_grasp_height}" grasp_depth="0.055" use_grip_center="true" object_id="target_payload" attached_link="ur5e_tool0" phase="PICK_PHASE" step="ATTACH" step_index="5" strict_touch_links="true" observed_pose="{pick_pose}" />
+      <SupportContact enable="true" />
+      <MoveArm target_pose="{pick_pose}" x_offset="0.055" z_offset="0.15" planner_id="LIN" velocity_scaling="0.10" acceleration_scaling="0.10" phase="PICK_PHASE" step="LIFT" step_index="5" joint_positions="{checked_lift_joints}" />
+      <SupportContact enable="false" />
+      <RequireFingerContacts />
+      <RequireFingerContacts />
+      <MoveArm joint_positions="{checked_transport_joints}" planner_id="PTP" velocity_scaling=".10" acceleration_scaling=".10" phase="PICK_PHASE" step="RETREAT" step_index="6" />
+      <RequireFingerContacts />
+    </Sequence>
+  </BehaviorTree>
+</root>

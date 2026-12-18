@@ -1,0 +1,69 @@
+{
+  "seed": 10752771,
+  "scenes": [
+    {
+      "group": 100,
+      "split": "train",
+      "scene": "log/kitchen_objects_quintic_20261027/data_scenes_v1/100",
+      "layout_kind": "A",
+      "configuration_sha256": "4f8df0a9bc295289d7de63cb7fcbf9e9ad0118b356503f8a01af4990742d9c75"
+    },
+    {
+      "group": 101,
+      "split": "train",
+      "scene": "log/kitchen_objects_quintic_20261027/data_scenes_v1/101",
+      "layout_kind": "B",
+      "configuration_sha256": "3f63c15fe0ee6842194ff300ac7c05661c84305f34bf3f52e1c409ce9b29dd3c"
+    },
+    {
+      "group": 102,
+      "split": "train",
+      "scene": "log/kitchen_objects_quintic_20261027/data_scenes_v1/102",
+      "layout_kind": "A",
+      "configuration_sha256": "f7679186212301d3eca6dfbbbe35f3855827f3a600de62410c1b121e6e8c73ed"
+    },
+    {
+      "group": 103,
+      "split": "train",
+      "scene": "log/kitchen_objects_quintic_20261027/data_scenes_v1/103",
+      "layout_kind": "absent",
+      "configuration_sha256": "b72be935252ff28d6ead890138a769c17825fb56e56aeab63edfacfaafd7e67b"
+    },
+    {
+      "group": 200,
+      "split": "val",
+      "scene": "log/kitchen_objects_quintic_20261027/data_scenes_v1/200",
+      "layout_kind": "B",
+      "configuration_sha256": "8d4a279a980a358411ac5a9f6f7825c90c2c51ecc786f1e5df8091e6b8fe665c"
+    },
+    {
+      "group": 300,
+      "split": "test",
+      "scene": "log/kitchen_objects_quintic_20261027/data_scenes_v1/300",
+      "layout_kind": "B",
+      "configuration_sha256": "20b9a0fc5e167d2e2030d8c6cd0a7a5542ce936b107b86127dd45baaaf05bb6b"
+    },
+    {
+      "group": 301,
+      "split": "test",
+      "scene": "log/kitchen_objects_quintic_20261027/data_scenes_v1/301",
+      "layout_kind": "absent",
+      "configuration_sha256": "3e7f4586503b7480c1448c5dfe305a76239ec5f398476ebc7f4d8d496d1ec35d"
+    },
+    {
+      "group": 302,
+      "split": "test",
+      "scene": "log/kitchen_objects_quintic_20261027/data_scenes_v1/302",
+      "layout_kind": "ambiguous",
+      "configuration_sha256": "5d854033f8baa80b133929d8e0602dfbf199cc6a43e30d10999f8765aaccb944"
+    }
+  ],
+  "status": "locked_before_collection_and_training",
+  "frames_per_scene": 8,
+  "classes": {
+    "0": "mustard_bottle",
+    "1": "salt_jar"
+  },
+  "legacy_datasets_used": false,
+  "split_policy": "scene arrangement split before augmentation; all views of one arrangement stay in same split"
+}

@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="salt_jar">
+    <static>false</static>
+    <link name="link">
+      <inertial>
+        <pose>0 0 -6.938893903907228e-18 0 0 0</pose>
+        <mass>0.12</mass>
+        <inertia>
+          <ixx>0.000164279979</ixx>
+          <iyy>0.000164279979</iyy>
+          <izz>4.0560000000000005e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="body">
+        <pose>0 0 -0.009999999999999995 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.026</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="body">
+        <pose>0 0 -0.009999999999999995 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.026</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.58 0.08 0.65 1.0</ambient>
+          <diffuse>0.58 0.08 0.65 1.0</diffuse>
+        </material>
+      </visual>
+      <collision name="closed_lid">
+        <pose>0 0 0.05 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.026</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="closed_lid">
+        <pose>0 0 0.05 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.026</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.92 0.92 0.86 1.0</ambient>
+          <diffuse>0.92 0.92 0.86 1.0</diffuse>
+        </material>
+      </visual>
+      <visual name="plain_label">
+        <pose>0 -0.0264 -0.009999999999999995 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>.030 .0005 .028</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.93 .91 .80 1</ambient>
+          <diffuse>.93 .91 .80 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://kitchen_objects/salt_jar_label.png</albedo_map>
+              <roughness>.9</roughness>
+              <metalness>0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

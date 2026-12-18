@@ -1,0 +1,162 @@
+{
+  "seed": 107526,
+  "scenes": [
+    {
+      "group": 100,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_100",
+      "family": "dock_ready",
+      "configuration_sha256": "a74c1401f85dabe3eaf07ae0713fc27568d11163a38ea50ca2ab1f840fad2fac"
+    },
+    {
+      "group": 101,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_101",
+      "family": "grasp_ready",
+      "configuration_sha256": "2063e268c834358c23ed064e37ae792efba56758269a7418c013d46465642d90"
+    },
+    {
+      "group": 102,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_102",
+      "family": "approach",
+      "configuration_sha256": "dc5e04befc86fc683efb9dd6d9493208a4663eeda8c08a229c9233c351a470df"
+    },
+    {
+      "group": 103,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_103",
+      "family": "dock_ready",
+      "configuration_sha256": "46f7c564ba81ab09207e4184d922d8170034620449344b526b11e80689e99290"
+    },
+    {
+      "group": 104,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_104",
+      "family": "grasp_ready",
+      "configuration_sha256": "0b71c4de0aef71b693a989c1cf973d0c7398388372c9c45fe97cf6b6169ba029"
+    },
+    {
+      "group": 105,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_105",
+      "family": "approach",
+      "configuration_sha256": "5860092b23578edb40eb5f8232a21197d00395ea37c0ffa6680045c00e6e4483"
+    },
+    {
+      "group": 106,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_106",
+      "family": "dock_ready",
+      "configuration_sha256": "2887140a36631522f62b0252553ea5c86bb61cb3585f41d3e79a34dc1d689d8c"
+    },
+    {
+      "group": 107,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_107",
+      "family": "grasp_ready",
+      "configuration_sha256": "2530516b5236693d2afb592c0c754fcf64b6805f21b345b4c5d48056ee1587bf"
+    },
+    {
+      "group": 108,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_108",
+      "family": "approach",
+      "configuration_sha256": "d2d318a2e6aff0e9a211aab21d4aec490c3eca2888e4c6129bc7d2b9a198f26a"
+    },
+    {
+      "group": 109,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_109",
+      "family": "dock_ready",
+      "configuration_sha256": "9b0969b8dd9010f41a4f0fd76af3aae3d005241643ee5aae246690e489efb0da"
+    },
+    {
+      "group": 110,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_110",
+      "family": "grasp_ready",
+      "configuration_sha256": "bceda8fcbf4e3da1332aaaabb8b15138e6d698dd8938ef889a550315ff96c2fb"
+    },
+    {
+      "group": 111,
+      "split": "train",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_111",
+      "family": "approach",
+      "configuration_sha256": "809e836a0089ddcc00ab802663970f48c2b4535832b5d283f48479823108884f"
+    },
+    {
+      "group": 200,
+      "split": "val",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_200",
+      "family": "dock_ready",
+      "configuration_sha256": "900c6bd0304123a130ba9401801e91f3ba1f3b902d0cb1ad7acef61150f431c8"
+    },
+    {
+      "group": 201,
+      "split": "val",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_201",
+      "family": "grasp_ready",
+      "configuration_sha256": "f78472eb9a589364e02923c2326683601f746a1d06e110b532761b2590b003f0"
+    },
+    {
+      "group": 202,
+      "split": "val",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_202",
+      "family": "approach",
+      "configuration_sha256": "7c1c86254e20d981eebb1cf9906641d6342322b98ef1df497c2bb4fb05cf3f79"
+    },
+    {
+      "group": 203,
+      "split": "val",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_203",
+      "family": "dock_ready",
+      "configuration_sha256": "d7c2c01e6a2dcdb4b9bd80432bb38770eb0a3942f5e61eb833e6dcbb56bb7125"
+    },
+    {
+      "group": 300,
+      "split": "test",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_300",
+      "family": "dock_ready",
+      "configuration_sha256": "e6bded4267813dfe4a4fe92dd3e52540a4b4947518d010dd50b77e9fd12fb3e2"
+    },
+    {
+      "group": 301,
+      "split": "test",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_301",
+      "family": "grasp_ready",
+      "configuration_sha256": "2c0786f758f3a69a8603ad34424064d0dcb24bd5989847cd0b20150b6f3fb991"
+    },
+    {
+      "group": 302,
+      "split": "test",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_302",
+      "family": "approach",
+      "configuration_sha256": "c40feeb30294989da7d3bd67a2e87a81a72ad418c2555194667956356652ce6d"
+    },
+    {
+      "group": 303,
+      "split": "test",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_303",
+      "family": "dock_ready",
+      "configuration_sha256": "811431f74d31427b7e5d4d567c154dfabba036ee64ae8e69fd8cd90cf33212a2"
+    },
+    {
+      "group": 304,
+      "split": "test",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_304",
+      "family": "grasp_ready",
+      "configuration_sha256": "4076f71b19ff5e08c010fc7b35068e78a82e5b3984d3081e2942e9bd48b21e1c"
+    },
+    {
+      "group": 305,
+      "split": "test",
+      "scene": "log/stage4/taskview_yolo_20261026/scene_305",
+      "family": "approach",
+      "configuration_sha256": "34db393b31351c68df1c098d71d4cede5c6b3634fa19a5cdf60a6df6c1a48b57"
+    }
+  ],
+  "status": "locked_before_collection_and_training",
+  "legacy_test_excluded": true,
+  "frames_per_group": 8
+}
